@@ -44,13 +44,18 @@ const Companion = (() => {
     if (/\bqueen\b/.test(t)) claims.push('queen');
     const direct = /\b(go (left|right|up|down)|jump twice|press [abxy]|you (need|have) to|use the|turn (left|right))\b/.test(t);
     const hint = /\b(maybe|try|look (up|down|behind)|hint|you should)\b/.test(t);
-    return {claims, advice: direct ? 90 : hint ? 65 : /\b(consider|what if|wonder if)\b/.test(t) ? 40 : 0};
+    const topic = /\b(jump|climb|look(ing)? up|ledge|crossing|move(ment)?)\b/.test(t) ? 'movement' : 'other';
+    const link = /https?:\/\/|www\./.test(t);
+    const spam = /(\b\w+\b)(?:\s+\1){3,}/.test(t);
+    return {claims, topic, link, spam, advice: direct ? 90 : hint ? 65 : /\b(consider|what if|wonder if)\b/.test(t) ? 40 : 0};
   }
 
-  function decide({claims, advice}, run) {
+  function decide({claims, advice,topic,link,spam}, run) {
     const unseen = facts.filter(f => claims.includes(f.id) && !run.known.includes(f.id));
-    if (unseen.length) return {held: true, kind: 'Spoiler', fact: unseen[0], unseen};
-    if (!run.help && advice >= sensitivity[run.level]) return {held: true, kind: 'Backseating'};
+    if ((link && run.links) || (spam && run.safety)) return {held:true,kind:link && run.links?'Link':'Repetition'};
+    if (unseen.length && run.spoilers!==false) return {held: true, kind: 'Spoiler', fact: unseen[0], unseen};
+    if (run.backseat!==false && !(run.help && topic==='movement') && advice >= sensitivity[run.level]) return {held: true, kind: 'Backseating'};
+    if (unseen.length) return {held:false,kind:'Unprotected'};
     if (claims.length) return {held: false, kind: 'Discovered', fact: facts.slice().reverse().find(f => claims.includes(f.id))};
     return {held: false, kind: advice ? 'Advice' : 'Chat'};
   }

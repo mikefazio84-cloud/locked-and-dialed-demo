@@ -26,6 +26,13 @@ const run = () => state.runs[state.active];
 let filter = 'all', seconds = 4962, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 let draft='', expanded=false, audio, sound=false, noticeTimer, step=0;
 function persist(){
+  // The invitation concerns a viewer. Changing runs must not change that promise.
+  const promise=run().memories.find(m=>m.id==='luna');
+  for(const other of state.runs){
+    if(other!==run() && promise){
+      other.memories=other.memories.map(m=>m.id==='luna'?JSON.parse(JSON.stringify(promise)):m);
+    }
+  }
   try {
     localStorage.setItem(key,JSON.stringify({version:2,active:state.active,session:state.session,
       runs:state.runs.map(({messages,index,...rest})=>rest)}));

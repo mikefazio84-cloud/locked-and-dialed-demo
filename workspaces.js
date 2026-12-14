@@ -9,7 +9,7 @@ const sess=()=>state.session;
 let mode='promise', focusNotice='',person='lunabloom',clip=0,clipTab='story',clipQuery='',undo=null;
 let audience=false, profileQuery='',onlyFollowed=false;
 const notices={
- audio:['Check your mic','Four viewers lost your voice in the mix.',[8,9,10,11]],
+ audio:['Check your mic','Four viewers reported low voice audio.',[8,9,10,11]],
  gift:['$25 from Pete','A note from the night shift.',[6,7]],
  raid:['Orbit brought 142 viewers','The raid came in after the win.',[5]],
  luna:['Luna is back','You saved her a spot last stream.',[19]]
@@ -46,14 +46,14 @@ function intro(title,kicker='Emberfall'){
   return `<div class="subhead"><div><div class="eyebrow">${kicker}</div><h1>${title}</h1></div>${switcher()}</div>`;
 }
 function actions(){
-  return `<div id="jump" aria-label="Explore the demo">${[['promise','people','Recall a promise'],['discovery','shield','Test a spoiler'],['clip','film','Find the win']].map(([m,g,t])=>`<button data-do="mode:${m}" aria-pressed="${mode===m}">${icon(g,17)}${t}</button>`).join('')}</div>`;
+  return `<div id="jump" aria-label="Explore the demo">${[['promise','people','Recall a promise'],['discovery','shield','Test a spoiler'],['clip','film','Find a highlight']].map(([m,g,t])=>`<button data-do="mode:${m}" aria-pressed="${mode===m}">${icon(g,17)}${t}</button>`).join('')}</div>`;
 }
 function live(){
   return `<div class="stage"><section id="scene" aria-label="Emberfall simulated stream">
     <img class="art" src="assets/vale.webp" fetchpriority="high" alt="A traveler looks across a valley toward Moonrise Falls at sunset.">
     <div class="motes" aria-hidden="true">${Array.from({length:22},(_,i)=>`<i style="left:${(i*71)%100}%;bottom:${(i*17)%49}%;animation-delay:-${i*.47}s;animation-duration:${4+i%5}s"></i>`).join('')}</div>
     <div class="hud"><div class="liveLabel"><i></i> DEMO</div><span id="time">${clock(seconds)}</span><span>${icon('eye',15)} 1,284</span></div>
-    <div class="headline"><h1>Your stream has a memory.</h1><p>Locked &amp; Dialed remembers your promises, protects what you haven’t discovered and finds the moments worth clipping.</p></div>
+    <div class="headline"><h1>Your stream has a memory.</h1><p>Locked &amp; Dialed remembers last stream’s promises, checks spoilers against your playthrough and finds moments worth clipping.</p></div>
     <div class="sceneBottom"><div class="row">Emberfall <span>·</span> ${switcher()}</div><div id="controls"></div></div>
     </section>
     <div class="panel feature">${actions()}
@@ -81,7 +81,7 @@ function feature(){
   if(audience)return `<div class="featureCopy">${views()}<h2>Catch up new viewers</h2><p>${safe(catchup())}</p><button class="quiet" data-do="catchup">Edit viewer summary ${icon('next',14)}</button></div>`;
   return `<div class="featureCopy">${views()}
     <div class="hook">${portrait('bunny')}<h2>${sess().invited?'Luna’s invite is handled.':m.hidden?'Luna just returned to chat.':m.history.length?'Luna’s back. You updated the plan.':'Luna’s back. You promised her a spot.'}</h2></div>
-    <p>${m.hidden?'Your earlier note is archived. You can restore it in Continuity.':m.history.length?safe(m.text):'Last stream you told her, “'+Session.promise+'”'} ${sess().invited?'Your note now shows the follow-up.':'She just checked in.'}</p>
+    <p>${m.hidden?'The promise is archived. You can restore it in Continuity.':m.history.length?safe(m.text):'Last stream you told her, “'+Session.promise+'”'} ${sess().invited?'Your note now shows the follow-up.':'She just checked in.'}</p>
     <div class="actions"><button class="primary" data-do="proof:luna">Show the conversation ${icon('arrow',15)}</button><button class="quiet" data-do="profile:lunabloom">View Luna’s history</button></div></div>`;
 }
 const views=()=>`<div class="row tabs"><span class="eyebrow">${icon('spark',15)} Live read</span><div><button aria-pressed="${!audience}" data-do="view:me">For you</button><button aria-pressed="${audience}" data-do="view:audience">For viewers</button></div></div>`;
@@ -106,7 +106,7 @@ function chat(){
   r.messages.slice(7).forEach(([name,msg,av],i)=>lines.push({stamp:0,name,msg,av,idx:7+i,id:events.length+i}));
   lines.forEach(l=>l.result=review(l.msg,r));
   const count=lines.filter(l=>l.result.held).length;
-  const ids=focusNotice==='win'?[3,4]:notices[focusNotice]?.[2]||[];
+  const ids=notices[focusNotice]?.[2]||(mode==='promise'&&!audience?[19]:[]);
   const selectedId=mode==='discovery'?(r.index<7?r.index+12:r.index+events.length-7):-1;
   $('filters').innerHTML=Object.entries({all:'All',priority:'Priority',held:'Review',allowed:'Allowed'}).map(([k,v])=>`<button data-do="filter:${k}" aria-pressed="${filter===k}">${v}${k==='held'?'<span>'+count+'</span>':''}</button>`).join('');
   $('feed').innerHTML=lines.filter(l=>filter==='priority'?follow.includes(l.name)||[5,6,8,9,10,11].includes(l.id):filter==='all'||(filter==='held')===l.result.held).map(l=>{
@@ -159,7 +159,7 @@ function directory(){
 function community(){
   const [av,n,tag,bio]=people[person],s=sess(),follow=s.following.includes(person);
   const current=events.map((v,i)=>v[1]===person?i:-1).filter(i=>i>=0).reverse();
-  return intro('Community','People across streams')+`<p class="intro">Follow a regular to surface their messages in Priority chat. Your notes stay private to this browser.</p>
+  return intro('Community','People across streams')+`<p class="intro">Follow a regular to surface their messages in Priority chat. Notes are saved in this browser.</p>
   <div class="split"><section class="panel padded"><div class="row"><h2>Here tonight</h2><button class="quiet" data-do="only">${onlyFollowed?'Show all':'Followed only'}</button></div>
   <input class="input" id="search" aria-label="Find a viewer" placeholder="Find a viewer" value="${safe(profileQuery)}"><div id="people">${directory()}</div></section>
   <section class="panel padded" id="profile"><div class="row"><h2>${portrait(av)} ${n}</h2><button class="secondary" data-do="follow">${follow?'Unfollow':'+ Follow'}</button></div>

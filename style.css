@@ -383,3 +383,31 @@ details{margin-top:17px}summary{cursor:pointer;color:var(--purple)}
 }
 @media(max-width:370px){.bar nav a{font-size:9.5px}.bar nav a svg{display:block}.bar .brand{font-size:14px}.links .study{padding:4px 0}.links{gap:6px}.ask>svg{display:none}.subhead{gap:5px}.subhead h1{font-size:21px}}
 
+
+/* Keep both traces inside their shared plot, including at 320px. */
+.lines svg{flex:1 1 0;width:0}
+#inspector .featureCopy .actions{padding:0}
+#scene .switcher{white-space:nowrap}
+#scene .sceneBottom>.row{min-width:0}
+#inspector .featureCopy p{overflow-wrap:anywhere}
+@media(max-width:660px){
+  .bar nav a{justify-content:flex-start;min-height:61px}
+  .bar nav a:first-child,.bar nav a:last-child{max-width:unset}
+  .bar nav a:last-child{padding-inline:6px}
+  .bar nav a:first-child{flex:1.1}
+  .bar nav a:first-child,.bar nav a:last-child{text-wrap:balance}
+  #scene .sceneBottom{gap:0}
+  #scene .switcher{padding-inline:3px;gap:3px;margin-left:-3px}
+  #scene .switcher svg:first-child{display:none}
+  .headline p{max-width:98%}
+}
+@media(max-width:370px){
+  #scene .sceneBottom{left:10px;right:6px}
+  #scene .sceneBottom .row{gap:5px;font-size:11px}
+  #scene .switcher{font-size:11px}
+  #controls .tool{min-width:27px;width:27px}
+  #controls .tool svg{width:17px}
+  #timeline .row{gap:4px;flex-wrap:wrap}
+  #timeline .quiet{font-size:11px}
+  .featureCopy .actions .primary{font-size:11px}
+}

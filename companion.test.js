@@ -101,3 +101,19 @@ test('Freeform test chat is escaped and excluded from persistent storage',()=>{
   run("insert(['you','<script>untrusted</script>','user'])");
   assert.doesNotMatch(nodes.main.innerHTML,/<script>/);assert.doesNotMatch(JSON.stringify(storage),/untrusted/);
 });
+test('A corrected viewer promise follows the viewer across playthroughs',()=>{
+  const {act,nav,save,run}=fixture();nav('memory');
+  save('correct:0','Invite Luna after the next break.');
+  act('learn:passage');act('run:1');
+  assert.equal(run("run().memories.find(m=>m.id==='luna').text"),'Invite Luna after the next break.');
+  assert.equal(run("run().known.includes('passage')"),false);
+});
+test('Three starting paths are visible and refer to one session',()=>{
+  const {act,nodes}=fixture();
+  assert.match(nodes.main.innerHTML,/Recall a promise/);
+  assert.match(nodes.main.innerHTML,/Test a spoiler/);
+  assert.match(nodes.main.innerHTML,/Find a highlight/);
+  assert.match(nodes.feed.innerHTML,/free for co-op/);
+  act('mode:clip');assert.match(nodes.main.innerHTML,/00:17:58/);
+  assert.match(nodes.main.innerHTML,/Review the moment/);
+});

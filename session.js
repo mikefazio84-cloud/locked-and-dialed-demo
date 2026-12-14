@@ -10,7 +10,7 @@ const Session = (() => {
     emberfox:['fox','Ember','Regular','Has followed this playthrough since the first stream.']
   };
   const events=[
-    [1062,'mossbyte','One more try on the bridge?'],
+    [1062,'mossbyte','One more attempt on the bridge?'],
     [1066,'hexrunner','First time here. How many tries so far?'],
     [1071,'nightowl','That was attempt eleven.'],
     [1078,'mossbyte','TWELVE TRIES. YOU DID IT!'],

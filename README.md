@@ -12,7 +12,7 @@ I designed Locked & Dialed to carry context from one stream to the next. The sam
 
 1. On [Live Companion](https://mikefazio84-cloud.github.io/locked-and-dialed-demo/), choose “Show the conversation.” Compare last stream’s promise with Luna’s message tonight. Mark the invitation handled and check [Community](https://mikefazio84-cloud.github.io/locked-and-dialed-demo/#community).
 2. Choose “Test a spoiler.” Mark the hidden passage as discovered. The same chat line now passes. The crown inside is still protected. Undo a discovery in [Continuity](https://mikefazio84-cloud.github.io/locked-and-dialed-demo/#memory) or switch playthroughs to see the boundary change.
-3. Choose “Find the win.” In the [Editorial Desk](https://mikefazio84-cloud.github.io/locked-and-dialed-demo/#editorial), compare your words with chat, adjust the time range, and keep or dismiss the moment.
+3. Choose “Find a highlight.” In the [Editorial Desk](https://mikefazio84-cloud.github.io/locked-and-dialed-demo/#editorial), compare your words with chat, adjust the time range, and keep or dismiss the moment.
 
 You can also ask who you promised to invite, check the four messages behind an audio warning, or [allow movement tips](https://mikefazio84-cloud.github.io/locked-and-dialed-demo/#moderation) while keeping story details protected.
 

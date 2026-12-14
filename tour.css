@@ -1,0 +1,144 @@
+/* Anti-spoiler chat */
+#scene{padding-block:60px 56px}
+.headline{min-width:0}
+.headline p{max-width:min(96%,465px)}
+.launch,.shielded,.veil,.shieldRow,.watchHead,.tourFoot,.playerBar,.slug,.streamChat .sim,.tourLine{display:flex;align-items:center}
+.launch{gap:18px;margin:16px 0 4px;flex-wrap:wrap}
+.launch .quiet{color:#f3edff;text-shadow:0 1px 3px #100d1d}
+.launch .quiet:hover,.tour a:hover,.askPrompt:hover{color:white;text-decoration:underline}
+.coverCase{padding:14px 24px 19px}
+.coverCase .outcome{margin-left:0}
+.coverCase h2{font-size:clamp(18px,1.6vw,24px);font-weight:620;letter-spacing:-.035em;line-height:1.22;margin:9px 0 13px}
+.shieldRow{background:#26232b;border:1px solid #473a33;padding:9px 11px;border-radius:11px;gap:10px;font-size:13px;font-weight:590}
+.shieldRow .portrait{width:28px;height:28px}
+.shieldRow i{flex:1;height:10px;max-width:260px;border-radius:4px;background:repeating-linear-gradient(120deg,#514643,#514643 4px,#473d3b 4px,#473d3b 7px)}
+.shieldRow button{color:#efc99b;margin-left:auto;min-height:28px;white-space:nowrap;font-size:12px}
+.shieldRow button:hover{color:white}
+.shielded,.veil{gap:6px;color:var(--gold);font-weight:520}
+.coverCase p{color:#c7c5d3;font-size:14px;line-height:1.48;margin:11px 0 15px}
+#inspector .coverCase .actions{padding:0}
+.askPrompt{flex:1;justify-content:flex-start;color:#dedbea;font-size:14px;font-weight:540;min-height:35px}
+.askPrompt span{font-weight:420;color:var(--muted);margin-left:6px;font-size:13px}
+.askPrompt svg{margin-left:auto}
+.ask .tool{border-left:1px solid #444452;border-radius:0}
+.download{margin-top:16px}
+#dialog .option .shielded{font-size:12px}
+/* Simulated broadcast and clip review */
+body.watching{padding:0}
+.watching #top,.watching #foot{display:none}
+.tour{width:min(1160px,94%);margin:0 auto 24px}
+.watchHead,.tourFoot,.slug{justify-content:space-between;gap:12px}
+.watchHead{min-height:76px}
+.watchHead>span{color:var(--muted);font-size:13px;margin-right:auto;border-left:1px solid #454355;padding-left:15px}
+.watchHead .brand{padding:0}
+.watchGrid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(310px,1fr);grid-template-areas:"film chat" "read chat";gap:15px;align-items:stretch}
+.watchFilm{grid-area:film;align-self:start}
+.picture{position:relative;isolation:isolate;background:#161326}
+.picture canvas{width:100%;height:auto;display:block;image-rendering:pixelated}
+.slug{position:absolute;top:13px;left:15px;right:15px;pointer-events:none;align-items:flex-start}
+.slug>*{background:#0c0922c9;color:#fff;font-size:12px;line-height:1.4;font-weight:550;padding:5px 9px;border-radius:6px}
+#dialogue{position:absolute;width:max-content;max-width:95%;left:50%;transform:translateX(-50%);bottom:4%;color:#fff;font-size:clamp(13px,1.25vw,17px);font-weight:550;line-height:1.35;background:#090817ec;text-align:center;border-radius:6px;padding:5px 12px}
+#dialogue:empty{display:none}
+.playerBar{padding:7px 12px;gap:10px;background:#1e1d27}
+.playerBar button{width:34px;height:34px;flex:none;border-radius:9px}
+.playerBar button:hover{background:#46435b}
+.playerBar #playFilm{background:#7053ed}
+.playerBar #playFilm:hover{background:#876afd}
+.playerBar time{font-size:12px;color:#d8d6e8}
+#scrub{--position:0%;min-width:0;flex:1;margin:0;cursor:pointer;appearance:none;height:32px;background:linear-gradient(to right,#b4a5ff var(--position),#565364 var(--position)) center/100% 5px no-repeat;accent-color:var(--purple)}
+#scrub::-webkit-slider-thumb{appearance:none;background:#dcd6ff;width:14px;height:14px;border-radius:50%}
+#scrub::-moz-range-thumb{background:#dcd6ff;width:14px;height:14px;border:0;border-radius:50%}
+.readout{grid-area:read;padding:20px 24px;min-height:184px;background:linear-gradient(115deg,#221f34,#191823 75%)}
+#narration h1{font-size:clamp(21px,2vw,27px);letter-spacing:-.04em;line-height:1.18;text-wrap:balance}
+#narration p{margin-top:8px;font-size:15px;color:#d3d1de;line-height:1.48}
+#narration small{display:block;color:#b7acd9;margin-top:10px}
+#narration .actions{margin-top:12px}
+.streamChat{grid-area:chat;display:flex;flex-direction:column}
+.streamChat>.row{border-bottom:1px solid var(--line);padding:15px 19px}
+.streamChat h2{font-size:16px}
+#tourFeed{padding:8px 10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.tourLine{gap:10px;padding:10px 8px;align-items:flex-start;border-radius:10px;border:1px solid transparent}
+.tourLine .portrait{width:29px;height:29px}
+.tourLine>div{min-width:0;flex:1}
+.tourLine .bodytext{font-size:14px}
+.tourLine .byline{gap:8px;flex-wrap:wrap}
+.tourLine .byline small{font-size:10px;color:var(--green);font-weight:600}
+.mainLine{background:#1a302f;border-color:#2d5a50}
+.covered{background:#332921;border-color:#5e4430}
+.covered .byline small{color:var(--gold)}
+#boundary{margin:0 15px 15px;border-radius:11px;background:#111117;padding:15px 16px;line-height:1.5}
+#boundary small{color:var(--muted)}
+#boundary p{color:var(--green);font-size:14px;margin:4px 0}
+#boundary span,#boundary a{color:#c8c3d8;font-size:13px}
+#boundary a,.tourFoot a{color:var(--purple)}
+.tourFoot{color:var(--muted);padding:15px 2px;font-size:12px;flex-wrap:wrap}
+.chapters{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:16px}
+.chapters button{flex-direction:column;gap:3px;align-items:flex-start;min-height:66px;padding:10px 14px;font-size:13px;color:#dad8e7;background:var(--surface);border:1px solid var(--line);border-radius:11px;font-weight:540}
+.chapters button time{font-size:11px;color:var(--muted)}
+.chapters button:hover{background:#2c2b35}
+.chapters button[aria-pressed=true]{background:#2c2645;border-color:#7665c3;color:white}
+.chapters button[aria-pressed=true] time{color:#bbafff}
+@media(max-width:1100px){
+  .tour{width:96%}
+  .chapters button{font-size:12px;padding:9px}
+  .tourLine{padding:7px 5px}
+  .tourLine .bodytext{font-size:13px}
+  #boundary{padding:10px 14px;margin:0 10px 10px}
+  .readout{padding:15px 18px;min-height:198px}
+}
+@media(max-width:850px){
+  .tour{width:min(96%,670px)}
+  .watchGrid{grid-template-columns:1fr;grid-template-areas:"film" "read" "chat";gap:10px}
+  .watchHead{min-height:56px}
+  .streamChat>.row{padding:9px 15px}
+  .readout{min-height:152px}
+  #tourFeed{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  .tourLine .portrait{width:24px;height:24px}
+  .tourLine{gap:7px}
+  .chapters{grid-template-columns:repeat(3,1fr);margin-top:10px}
+  .chapters button{min-height:54px}
+}
+@media(max-width:660px){
+  #scene{padding:50px 16px 46px}
+  .launch{margin:10px 0 4px;gap:12px 14px}
+  .launch .primary{font-size:12px;gap:4px;padding:7px 10px;min-height:38px}
+  .launch .quiet{font-size:12px;gap:3px}
+  .coverCase{padding:10px 14px 16px}
+  .coverCase h2{margin:7px 0 10px}
+  .coverCase p{font-size:13px;margin:9px 0 12px}
+  .shieldRow{font-size:12px;padding:8px}
+  .shieldRow button{font-size:11px}
+  .askPrompt span{font-size:11px;margin-left:2px}
+  .playerBar{gap:6px;padding:5px 8px}
+  .playerBar time{font-size:11px}
+  .slug{top:8px;left:9px;right:9px}
+  .slug>*{font-size:10px;padding:3px 6px}
+  .watchHead>span{font-size:11px;padding-left:8px}
+  .watchHead{gap:8px;padding:0 4px}
+  .watchHead .brand{font-size:15px}
+  .tour{width:calc(100% - 20px)}
+  .readout{padding:13px 15px;min-height:152px}
+  #narration h1{font-size:19px}
+  #narration .eyebrow{font-size:10px;margin-bottom:5px}
+  #narration p{font-size:13px;line-height:1.42;margin-top:5px}
+  #narration small{font-size:11px;margin-top:5px}
+  #tourFeed{display:flex;gap:2px;padding:6px 8px}
+  .tourLine{padding:5px 7px}
+  .tourLine:not(.mainLine):not(:nth-last-child(-n+2)){display:none}
+  .tourLine .bodytext{margin-top:1px}
+  .tourLine .byline{font-size:12px;min-height:15px}
+  .tourLine .portrait{width:26px;height:26px}
+  #boundary{padding:8px 10px}
+  #boundary small{font-size:11px}
+  #boundary p,#boundary span,#boundary a{font-size:12px;margin:0}
+  .chapters{gap:5px}
+  .chapters button{font-size:11px;padding:5px 8px}
+  .tourFoot{gap:6px}
+}
+@media(max-width:375px){
+  .launch{gap:7px}
+  .launch .quiet,.launch .primary{font-size:11px}
+  .launch .quiet svg,.askPrompt span,.watchHead>span{display:none}
+  .playerBar{gap:4px}
+  .playerBar button{width:30px}
+}

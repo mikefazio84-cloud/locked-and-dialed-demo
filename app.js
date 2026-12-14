@@ -49,41 +49,48 @@ function clock(time){
 }
 function page() {
   const p=location.hash.slice(1);
-  return ['moderation','memory','community','editorial','case-study'].includes(p)?p:'live';
+  return ['tour','moderation','memory','community','editorial','case-study'].includes(p)?p:'live';
 }
 function frame(){
+  endPlayback();
   const p=page();
+  document.body.classList.toggle('watching',p==='tour');
+  if(p==='tour'){
+    stopSound();
+    document.title='Anti-spoiler chat · 60-second demo | Locked & Dialed';
+    $('top').innerHTML='';$('foot').innerHTML='';
+    $('main').className='tour';$('main').innerHTML=tour();
+    mountPlayer(true);return;
+  }
   shell(p);
   $('main').className='wrap '+p;
   $('main').innerHTML=({live, memory:continuity, moderation:policies, community, editorial, 'case-study':study})[p]();
   if(p==='live'){chat();syncMedia();wireLive()}else stopSound();
+  if(p==='editorial')mountPlayer(false);
 }
 const switcher=()=>`<button class="switcher" data-do="switch" aria-haspopup="dialog">${icon('game',17)} Playthrough ${state.active+1} ${icon('down',14)}</button>`;
 function reasoning(c){
   const r=run();
-  if(c.held && c.fact){
-    if(c.fact.id==='passage' && r.known.includes('falls')) return 'The streamer has seen the waterfall, but hasn’t found the passage behind it yet.';
-    if(c.fact.id==='crown' && r.known.includes('passage')) return 'Finding the passage didn’t reveal what’s inside. The crown is still a spoiler.';
-    return `The streamer hasn’t discovered ${c.fact.label} on this playthrough. Revealing it now would spoil the game.`;
-  }
+  if(c.fact?.id==='passage'&&!c.held&&!r.known.includes('crown'))return 'You found the passage. The same message is now visible. What’s inside is still protected.';
   if(c.kind==='Link')return 'This line contains a link. A moderator can check the destination and relevance before taking any action.';
   if(c.kind==='Repetition')return 'The same word appears four times in a row. Check the context before acting.';
   if(c.held) return (r.help?'Only movement tips were requested. ':'')+'This advice scores '+c.advice+'/100 and meets the '+r.level.toLowerCase()+' cutoff of '+sensitivity[r.level]+'.';
   if(c.kind==='Unprotected')return 'Spoiler review is off. The underlying discovery record has not changed.';
   if(c.advice && !r.backseat) return 'Backseating review is off for this playthrough.';
-  if(c.advice && r.help && c.topic==='movement') return 'The streamer asked for movement tips at the falls. Other advice still follows the usual cutoff.';
+  if(c.advice && r.help && c.topic==='movement') return 'You asked for help crossing the falls. Movement tips are visible until you find the way through or turn them off. Spoilers stay protected.';
   if(c.fact) return `The streamer already knows about ${c.fact.label}. This message can pass. Other secrets stay protected.`;
   if(c.advice) return `This suggestion scores ${c.advice}/100, below the ${r.level.toLowerCase()} cutoff of ${sensitivity[r.level]}.`;
   return 'No protected fact or unsolicited instruction matched the demo rules. This message can pass.';
 }
 function inspector(){
   const r=run(), [name,body,av]=r.messages[r.index], c=review(body,r);
+  if(masked(body,r)||c.kind==='Backseating')return maskedInspector(c,name,av);
   const primary=(id,text,glyph='check')=>`<button class="primary" data-do="${id}">${icon(glyph,17)}${text}</button>`;
   const secondary=(id,text,glyph='reset')=>`<button class="secondary" data-do="${id}">${icon(glyph,16)}${text}</button>`;
   let buttons;
-  if(c.fact && c.held) buttons=primary('learn:'+c.fact.id,'Mark as discovered')+`<a class="quiet" href="#memory">View memory ${icon('arrow',16)}</a>`;
-  else if(c.advice && c.topic==='movement' && r.backseat) buttons=primary('help',r.help?'Stop accepting tips':'Allow movement tips','game')+`<a class="quiet" href="#moderation">Adjust rules ${icon('arrow',16)}</a>`;
+  if(c.advice && c.topic==='movement' && r.backseat) buttons=primary('help',r.help?'Stop accepting tips':'Allow movement tips','game')+`<a class="quiet" href="#moderation">Adjust rules ${icon('arrow',16)}</a>`;
   else if(c.held) buttons='<a class="quiet" href="#moderation">Review settings →</a>';
+  else if(c.kind==='Unprotected')buttons=primary('toggle:spoilers','Restore spoiler protection','shield');
   else if(c.fact) buttons=primary('sample:'+({passage:0,crown:1,queen:2,falls:4})[c.fact.id],c.fact.id==='queen'?'Try a hint':'Test next spoiler','arrow')+secondary('forget:'+c.fact.id,'Undo discovery');
   else buttons=primary('sample:4','Test a spoiler','shield')+secondary('examples','More examples','plus');
   return `<div class="inspectTitle"><h2>${icon('spark',21)} Decision inspector</h2>
@@ -100,8 +107,7 @@ function selected(i,scroll=false){
   persist();frame();
   if(scroll) $('inspector').scrollIntoView({block:'nearest'});
 }
-function insert(m){
-  if(m===undefined) return;
+function messageIndex(m){
   const r=run();
   let i=r.messages.findIndex(row=>row[1]===m[1] && row[0]===m[0]);
   if(i===-1){
@@ -109,7 +115,10 @@ function insert(m){
     if(r.messages.length>37) r.messages.splice(7,1);
     i=r.messages.length-1;
   }
-  selected(i,true);
+  return i;
+}
+function insert(m){
+  if(m)selected(messageIndex(m),true);
 }
 function memory(){
   const r=run();
@@ -120,13 +129,14 @@ function memory(){
     ${facts.map(f=>{
       const known=r.known.includes(f.id);
       return `<div class="fact"><div class="symbol ${known?'green':''}">${icon(known?'check':'lock')}</div>
-        <div><small>${f.type} · ${known?'Known':'Protected'}</small><h3>${f.name}</h3><p>${f.detail}</p>
+        <div><small>${f.type} · ${known?'Known':'Protected'}</small><h3>${known?f.name:'Undiscovered '+f.type.toLowerCase()}</h3>
+        ${known?`<p>${masked(f.detail,r)?'Related details still protected.':f.detail}</p>`:`<button class="textlink" data-do="peekFact:${f.id}">Reveal detail</button> · `}
         <button class="textlink" data-do="check:${f.id}">Inspect message ${icon('arrow',14)}</button></div>
-        <button class="secondary" data-do="${known?'forget':'learn'}:${f.id}" aria-label="${known?'Undo':'Confirm'} ${f.name}">${known?'Undo':'Confirm'}</button></div>`;
+        <button class="secondary" data-do="${known?'forget':'learn'}:${f.id}" aria-label="${known?'Undo '+f.name:'Confirm '+f.type.toLowerCase()}">${known?'Undo':'Confirm'}</button></div>`;
     }).join('')}</section>
     <section class="panel padded"><h2>${icon('reset',19)} Discovery history</h2><p class="muted">${saved?'Saved on this browser':'Session only'} · Newest first</p>
-      <div class="history">${r.log.map(e=>`<div><h3>${e.known?'Confirmed':'Corrected'} · ${facts.find(f=>f.id===e.id)?.name||'Discovery'}</h3><p>${safe(e.source)} · ${e.known?'Now known':'Protected again'}</p></div>`).join('')}
-        <div><h3>Reached Moonrise Falls</h3><p>Starting checkpoint · Landmark known</p></div></div>
+      <div class="history">${r.log.map(e=>`<div><h3>${e.known?'Confirmed':'Corrected'} · ${r.known.includes(e.id)?facts.find(f=>f.id===e.id)?.name:'Protected discovery'}</h3><p>${safe(e.source)} · ${e.known?'Now known':'Protected again'}</p></div>`).join('')}
+        <div><h3>${r.known.includes('falls')?'Reached Moonrise Falls':'Starting checkpoint'}</h3><p>First stream</p></div></div>
       <a class="quiet" href="#live">Back to stream ${icon('arrow',16)}</a>
     </section></div>`;
 }
@@ -155,11 +165,14 @@ function moderation(){
 
 function study(){
   return `<article><div class="studyHero"><div class="eyebrow">Michael Fazio &nbsp; / &nbsp; AI evaluation case study</div>
-    <h1>What should a stream remember?</h1>
-    <p>I designed Locked &amp; Dialed to help streamers remember their regulars, pick up a game where they left off and find the moments worth editing. I tested one piece of that idea on Twitch.</p>
+    <h1>When does a spoiler stop being a spoiler?</h1>
+    <p>I wanted to read chat on a first playthrough without someone giving away the next discovery. The same sentence can spoil a game one minute and be harmless the next. I designed Locked &amp; Dialed to track what the streamer has actually seen.</p>
     <a class="primary" href="#live">Try the simulator ${icon('arrow',18)}</a></div>
     <div class="stats"><div><strong>181</strong>planned messages</div><div><strong>3</strong>Twitch rehearsals</div><div><strong>9 / 9</strong>matched score pairs</div><div><strong>0</strong>actions on viewers</div></div>
-    <div class="copy"><h2>My role</h2><p>I set the product requirements, defined what counted as a pass, directed AI-assisted development with Claude and ChatGPT, and reviewed the results. I ran the tests on my own Twitch channel in observation mode. The system logged decisions without moderating viewers.</p>
+    <div class="copy"><h2>One message, two decisions</h2>
+    <p>The demo checks each detail in a message against discoveries the streamer has confirmed on this run. When the player catches up, the same line becomes visible. A hint request only opens the door to the kind of help the player asked for. The original chat stays intact.</p>
+    <a class="textlink" href="#tour">Watch the 60-second demo ${icon('play',16)}</a>
+    <h2>What I tested on Twitch</h2><p>I set the product requirements, defined what counted as a pass, directed AI-assisted development with Claude and ChatGPT, and reviewed the results. I tested the moderation component on my own Twitch channel in observation mode. The system logged decisions without moderating viewers.</p>
     <h2>The first run failed quietly</h2>
     <p>Of 100 planned messages, 79 reached the model. It marked every one safe, including intentional violations. A dashboard reporting zero flags could have looked like success. The test messages told a different story.</p>
     <p>We traced the problem to the order of the model’s output. We changed the format so it identified the category and topic before giving a verdict. In a 57-message retest, the model started distinguishing between messages again.</p>
@@ -168,7 +181,7 @@ function study(){
     <p>We separated the two steps. First, score the message. Then apply the streamer’s cutoff. In the final 24-message rehearsal, all nine pairs of model requests and scores matched across settings. This tested consistency. It did not measure overall accuracy.</p>
     <a class="textlink" href="#moderation">Try changing the cutoff ${icon('arrow',16)}</a>
     <h2>What you can try here</h2>
-    <p>Start with Luna’s promise from the previous broadcast. Open the bridge win and check the transcript against chat. Then confirm that the player found the hidden passage. The same sentence now passes, while the treasure inside stays protected. Undo the discovery or switch playthroughs to see the difference.</p>
+    <p>Confirm a discovery and watch the original chat line appear. Undo it, or switch playthroughs to see the same line protected again. Then check Luna’s invitation from last stream or replay the bridge win alongside the chat that prompted a clip request.</p>
     <p>This browser demo uses a fictional game, scripted chat and local rules. Recall, voice transcripts, audience data and editing suggestions illustrate the product design. They were outside the scope of those moderation tests. The figures above come from the separate August 2026 Twitch prototype tests. No live model runs here. Performance with outside streamers remains untested.</p>
     <div class="actions"><a class="primary" href="#live">Open Live Companion ${icon('arrow',17)}</a><a href="${repo}" class="quiet" target="_blank" rel="noopener">${icon('git',17)} Demo source</a></div></div></article>`;
 }
@@ -187,23 +200,33 @@ function goTest(m){
   if(page()!=='live') {
     filter='all'; mode='discovery';focusNotice='';location.hash='live';
     const r=run();
-    const i=r.messages.findIndex(t=>t[1]===m[1]);
-    if(i<0) r.messages.push(m);
-    r.index=i<0?r.messages.length-1:i;
+    r.index=messageIndex(m);
     persist();
   } else insert(m);
 }
 function action(code){
   const [name,arg]=code.split(':'), n=Number(arg),r=run();
   switch(name){
+    case 'film':case 'jump':playerAction(name,arg);break;
+    case 'reveal':modal('Spoiler revealed',`<p>${safe(r.messages[r.index][1])}</p><p>This peek leaves your discoveries unchanged.</p><button class="quiet" data-do="close">Hide again</button>`);break;
+    case 'peekFact':{
+      const f=facts.find(item=>item.id===arg);
+      modal('Protected detail',`<p>${f.detail}</p><div class="actions"><button class="primary" data-do="learn:${f.id}">Confirm discovery</button><button class="quiet" data-do="close">Hide again</button></div>`);break;
+    }
     case 'next':case 'prev':selected(r.index+(name==='next'?1:-1));break;
     case 'pick':selected(n,true);break;
     case 'filter':filter=arg;if(mode!=='evidence')focusNotice='';chat();break;
     case 'learn':case 'forget':{
+      $('dialog').close();
       change(r,arg,name==='learn',page()==='live'?'Decision inspector':'Game Memory');
+      if(name==='learn'&&arg==='passage'){
+        r.help=false;
+        // Keep the first line selected while the next message arrives in chat.
+        if(page()==='live'&&r.index===6)messageIndex(sample(0));
+      }
       refresh();
       const c=review(r.messages[r.index][1],r);
-      announce(page()==='live'?(c.held?'Review · '+c.kind:'Same message · Now allowed'):'Game memory updated');
+      announce(page()==='live'?(masked(r.messages[r.index][1],r)?'Spoiler hidden':c.held?'Review · '+c.kind:'Same message · Now allowed'):'Game memory updated');
       break;
     }
     case 'level':r.level=arg;refresh();break;
@@ -211,14 +234,14 @@ function action(code){
     case 'switch':modal('Switch playthrough',`<p>Each run keeps its own discoveries and rules.</p>${state.runs.map((t,i)=>`<button class="option" data-do="run:${i}">${icon('game')} Playthrough ${i+1} <small>${t.known.length} known</small>${i===state.active?icon('check'):''}</button>`).join('')}`);break;
     case 'run':{
       const current=r.messages[r.index];
-      state.active=n;filter='all';if(mode==='evidence')mode='promise';focusNotice='';$('dialog').close();persist();frame();
+      state.active=n;filter='all';if(mode==='evidence')mode='discovery';focusNotice='';$('dialog').close();persist();frame();
       if(page()==='live'&&mode==='discovery') insert(current);
       announce('Playthrough '+(n+1)+' · '+run().known.length+' known');break;
     }
-    case 'examples':modal('Test a message',`<p>Choose a line to check against this playthrough.</p>${[4,0,1,2,3].map(i=>`<button data-do="sample:${i}" class="option">${sample(i)[1]} ${icon('arrow',16)}</button>`).join('')}`);break;
+    case 'examples':modal('Test a message',`<p>Choose a line to check against this playthrough.</p>${[4,0,1,2,3].map(i=>`<button data-do="sample:${i}" class="option">${sample(i)[0]} · ${chatCopy(sample(i)[1])} ${icon('arrow',16)}</button>`).join('')}`);break;
     case 'check':goTest(({falls:createRun().messages[2],passage:sample(4),crown:sample(0),queen:sample(1)})[arg]);break;
     case 'checkSample':case 'sample':$('dialog').close();goTest(sample(n));break;
-    case 'info':modal('About this demo',`<p>Emberfall, its viewers and its stream are fictional. This is a review-only simulation. L&D flags messages after they appear. It never removes chat or posts on your behalf.</p><p>Pick a message to inspect it. Try “hidden passage”, “crown”, “queen” or “go left”. Simple phrase rules can miss context. Nothing goes to Twitch or an AI service.</p><p>Memories, notes, clip choices and settings stay in this browser when storage is available. Test messages and questions disappear on reload. Voice examples use sample transcripts. No microphone is active.</p><a class="quiet" href="#case-study">Read about the real tests ${icon('arrow',16)}</a>`);break;
+    case 'info':modal('About this demo',`<p>Emberfall, its viewers and its stream are fictional. Anti-spoiler chat hides recognized spoilers in your simulated view. The original Twitch chat would stay unchanged.</p><p>Choose a sample with the + button. Simulate a discovery to check the same message again. Simple phrase rules can miss context. Nothing goes to Twitch or an AI service.</p><p>Memories, notes, clip choices and settings stay in this browser when storage is available. Test messages disappear on reload. Voice examples use sample transcripts. No microphone is active.</p><a class="quiet" href="#case-study">Read about the real tests ${icon('arrow',16)}</a>`);break;
     case 'reset':modal('Reset the demo?',`<p>Restore both playthroughs to the waterfall and clear your demo memories, notes, clip choices and settings.</p><div class="actions"><button data-do="confirm" class="primary">Reset both playthroughs</button><button class="secondary" data-do="close">Cancel</button></div>`);break;
     case 'confirm':$('dialog').close();state=initial();resetView();draft='';seconds=4962;filter='all';stopSound();persist();frame();announce('Demo reset');break;
     case 'close':$('dialog').close();break;
@@ -269,12 +292,13 @@ function note(){
   osc.connect(gain).connect(audio.destination);
   osc.start();osc.stop(t+2.5);
 }
+function enableSound(){
+  try { audio=new AudioContext();sound=true;note(); }
+  catch { stopSound();announce('Audio unavailable in this browser'); }
+}
 function toggleSound(){
   if(sound)stopSound();
-  else {
-    try { audio=new AudioContext();sound=true;playing=true;note(); }
-    catch { stopSound();announce('Audio unavailable in this browser'); }
-  }
+  else {playing=true;enableSound()}
   syncMedia();
 }
 function syncMedia(){

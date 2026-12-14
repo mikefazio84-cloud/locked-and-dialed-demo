@@ -6,7 +6,7 @@ Object.assign(icons,{
 });
 const {events,people,moments}=Session;
 const sess=()=>state.session;
-let mode='promise', focusNotice='',person='lunabloom',clip=0,clipTab='story',clipQuery='',undo=null;
+let mode='discovery', focusNotice='',person='lunabloom',clip=0,clipTab='story',clipQuery='',undo=null;
 let audience=false, profileQuery='',onlyFollowed=false;
 const notices={
  audio:['Check your mic','Four viewers reported low voice audio.',[8,9,10,11]],
@@ -15,7 +15,7 @@ const notices={
  luna:['Luna is back','You saved her a spot last stream.',[19]]
 };
 function resetView(){
-  mode='promise';focusNotice='';person='lunabloom';clip=0;clipTab='story';clipQuery='';undo=null;
+  mode='discovery';focusNotice='';person='lunabloom';clip=0;clipTab='story';clipQuery='';undo=null;
   audience=false;profileQuery='';onlyFollowed=false;
 }
 function toggle(k,label){
@@ -24,7 +24,7 @@ function toggle(k,label){
 function shell(p){
   const navs=[['live','radio','Live Companion'],['moderation','shield','Moderation'],['memory','layers','Continuity'],['community','people','Community'],['editorial','film','Editorial Desk']];
   const title=navs.find(item=>item[0]===p)?.[2]||'Case study';
-  document.title=title+' | Locked & Dialed · Michael Fazio';
+  document.title=(p==='live'?'Anti-spoiler chat':title)+' | Locked & Dialed · Michael Fazio';
   $('top').innerHTML=`<div class="bar">
     <a class="brand" href="#live"><img src="assets/mark.svg" width="31" height="33" alt="">Locked <span>&amp;</span> Dialed</a>
     <nav aria-label="Workspace">${navs.map(([id,g,label])=>`<a href="#${id}" ${id===p?'aria-current="page"':''}>${icon(g,18)}${label}</a>`).join('')}</nav>
@@ -46,14 +46,15 @@ function intro(title,kicker='Emberfall'){
   return `<div class="subhead"><div><div class="eyebrow">${kicker}</div><h1>${title}</h1></div>${switcher()}</div>`;
 }
 function actions(){
-  return `<div id="jump" aria-label="Explore the demo">${[['promise','people','Recall a promise'],['discovery','shield','Test a spoiler'],['clip','film','Find a highlight']].map(([m,g,t])=>`<button data-do="mode:${m}" aria-pressed="${mode===m}">${icon(g,17)}${t}</button>`).join('')}</div>`;
+  return `<div id="jump" aria-label="Explore the demo">${[['discovery','shield','Anti-spoiler chat'],['promise','people','Recall a promise'],['clip','film','Find a highlight']].map(([m,g,t])=>`<button data-do="mode:${m}" aria-pressed="${mode===m}">${icon(g,17)}${t}</button>`).join('')}</div>`;
 }
 function live(){
   return `<div class="stage"><section id="scene" aria-label="Emberfall simulated stream">
     <img class="art" src="assets/vale.webp" fetchpriority="high" alt="A traveler looks across a valley toward Moonrise Falls at sunset.">
     <div class="motes" aria-hidden="true">${Array.from({length:22},(_,i)=>`<i style="left:${(i*71)%100}%;bottom:${(i*17)%49}%;animation-delay:-${i*.47}s;animation-duration:${4+i%5}s"></i>`).join('')}</div>
     <div class="hud"><div class="liveLabel"><i></i> DEMO</div><span id="time">${clock(seconds)}</span><span>${icon('eye',15)} 1,284</span></div>
-    <div class="headline"><h1>Your stream has a memory.</h1><p>Locked &amp; Dialed remembers last stream’s promises, checks spoilers against your playthrough and finds moments worth clipping.</p></div>
+    <div class="headline"><h1>Play blind. Keep chat open.</h1><p>Locked &amp; Dialed hides spoilers from your view until you discover them in this playthrough. Then the same message becomes safe to read.</p>
+    <div class="launch"><a class="primary" href="#tour">${icon('play',16)} Watch the 60-second demo</a><a class="quiet" href="#case-study">How I tested it ${icon('arrow',14)}</a></div></div>
     <div class="sceneBottom"><div class="row">Emberfall <span>·</span> ${switcher()}</div><div id="controls"></div></div>
     </section>
     <div class="panel feature">${actions()}
@@ -61,7 +62,7 @@ function live(){
     ${askBar()}${timeline()}</div>
     <aside id="chat"><section class="panel notices">${noticeList()}</section>
     <section class="panel feedPanel">
-      <div class="chatTitle"><h2>${icon('chat',18)} Live chat</h2><button class="sim" data-do="info"><i></i> Review only</button>
+      <div class="chatTitle"><h2>${icon('chat',18)} Live chat</h2><button class="sim" data-do="info"><i></i> Simulation</button>
       <a class="tool" href="#moderation" aria-label="Moderation settings">${icon('settings')}</a></div>
       <div id="filters" role="group" aria-label="Filter chat"></div>
       <div id="feed"></div>
@@ -77,7 +78,7 @@ function feature(){
     <h2>“Find the moment we finally beat the bridge guardian.”</h2>
     <p>On try twelve, you called the win one second before chat erupted. Pete asked for a clip. Start just before the last dodge.</p>
     <div class="actions"><button class="primary" data-do="edit:0">Review the moment ${icon('arrow',16)}</button><button class="quiet" data-do="proof:win">See chat reactions</button></div></div>`;
-  if(mode==='evidence'&&notices[focusNotice])return `<div class="featureCopy"><div class="row"><div class="eyebrow">Live read · Show proof</div>${tool('mode:promise','Close evidence','close')}</div><h2>${notices[focusNotice][0]}</h2>${quotes(notices[focusNotice][2])}<button class="textlink" data-do="clear:${focusNotice}">Clear notice</button></div>`;
+  if(mode==='evidence'&&notices[focusNotice])return `<div class="featureCopy"><div class="row"><div class="eyebrow">Live read · Show proof</div>${tool('mode:discovery','Close evidence','close')}</div><h2>${notices[focusNotice][0]}</h2>${quotes(notices[focusNotice][2])}<button class="textlink" data-do="clear:${focusNotice}">Clear notice</button></div>`;
   if(audience)return `<div class="featureCopy">${views()}<h2>Catch up new viewers</h2><p>${safe(catchup())}</p><button class="quiet" data-do="catchup">Edit viewer summary ${icon('next',14)}</button></div>`;
   return `<div class="featureCopy">${views()}
     <div class="hook">${portrait('bunny')}<h2>${sess().invited?'Luna’s invite is handled.':m.hidden?'Luna just returned to chat.':m.history.length?'Luna’s back. You updated the plan.':'Luna’s back. You promised her a spot.'}</h2></div>
@@ -94,10 +95,10 @@ function noticeList(){
   return `<div class="row"><h2>Notices <small>${pending.length}</small></h2><button class="quiet" data-do="history">History</button></div>${pending.map(k=>`<div class="alertLine"><button data-do="proof:${k}" aria-pressed="${focusNotice===k}"><i></i>${notices[k][0]}</button>${tool('clear:'+k,'Clear '+notices[k][0],'close')}</div>`).join('')||'<p class="muted">No open notices.</p>'}`;
 }
 function quotes(ids){
-  return ids.map(i=>{const [t,user,msg]=events[i];return `<div class="excerpt"><time>${clock(t)}</time> <button data-do="profile:${user}">@${user}</button> ${safe(msg)}</div>`}).join('');
+  return ids.map(i=>{const [t,user,msg]=events[i];return `<div class="excerpt"><time>${clock(t)}</time> <button data-do="profile:${user}">@${user}</button> ${chatCopy(msg)}</div>`}).join('');
 }
 function askBar(){
-  return `<form class="ask" id="askBar">${icon('spark',19)}<input autocomplete="off" aria-label="Ask L&D" name="question" placeholder="Ask L&D what you missed…" maxlength="180">${tool('voice','Try a sample voice transcript','mic')}<button type="submit" class="primary">Ask L&amp;D</button></form>`;
+  return `<div class="ask" id="askBar">${icon('spark',19)}<button class="askPrompt" data-do="questions">Ask L&amp;D <span>Choose a sample question</span>${icon('down',15)}</button>${tool('voice','Try a sample voice transcript','mic')}</div>`;
 }
 
 function chat(){
@@ -114,7 +115,7 @@ function chat(){
     const tag=c.held?`<span class="tag">${c.kind}</span>`:filter==='priority'?`<small>${follow.includes(name)?'Followed':'Noticed'}</small>`:'';
     return `<button class="message ${c.held?'held':''}" data-do="${idx>=0?'pick:'+idx:'event:'+id}" aria-pressed="${chosen}">
       ${portrait(av)}<span class="msgbody"><span class="byline"><span class="author" style="color:${sprites[av][0]}">${safe(name)}</span>${tag}
-      <time>${stamp?clock(stamp):'Test'}</time></span><span class="bodytext">${safe(msg)}</span></span></button>`;
+      <time>${stamp?clock(stamp):'Test'}</time></span><span class="bodytext">${chatCopy(msg)}</span></span></button>`;
   }).join('')||'<div class="empty">No messages here.<button data-do="filter:all">See all messages</button></div>';
   const el=$('feed').querySelector('[aria-pressed=true]');
   $('feed').scrollTop=el?Math.max(0,el.offsetTop-60):$('feed').scrollHeight;
@@ -133,7 +134,7 @@ function timeline(){
    <div class="pins">${moments.map((m,i)=>`<button data-do="edit:${i}" aria-pressed="${page()==='editorial'&&clip===i}"><time>${clock(m.hero)}</time>${m.tag}</button>`).join('')}</div></section>`;
 }
 function policies(){
-  return moderation().replace('Change the cutoff for unsolicited advice. Watch which decisions change and which scores stay the same.', 'Review only. Chat appears first. You decide what deserves attention. Changing a rule never rewrites a message’s score.').replace('<div class="levels"','<div class="row prot">Review unsolicited advice '+toggle('backseat','Review unsolicited advice')+'</div><div class="levels"')+
+  return moderation().replace('Change the cutoff for unsolicited advice. Watch which decisions change and which scores stay the same.', 'Spoilers stay hidden in your view. You decide how much advice to allow. Changing the cutoff leaves the message’s score intact.').replace('<div class="levels"','<div class="row prot">Review unsolicited advice '+toggle('backseat','Review unsolicited advice')+'</div><div class="levels"')+
     `<section class="panel padded bottomPanel"><h2>Community safety</h2>
     <div class="setting"><div><h3>Repeated words</h3><p>Review four consecutive repeats in one message.</p></div>${toggle('safety','Repeated words')}</div>
     <div class="setting"><div><h3>Check shared links</h3><p>Flag URLs for a human to review. No link scanning or automatic removal.</p></div>${toggle('links','Check shared links')}</div>
@@ -175,13 +176,14 @@ function queue(){
 function editorial(){
   const m=moments[clip],s=sess(),d=s.moments[clip],count=s.moments.filter(a=>a.status==='To review').length;
   const section={story:`<h3>${clip===0?'Likely worth keeping':'Worth a look'}</h3><p>${m.why}</p><p class="risk">${m.risk}</p>`,words:m.lines.map(([t,l])=>`<p><time>${clock(t)}</time> You &nbsp; “${l}”</p>`).join(''),reaction:`<p>${m.audience}</p>${quotes(m.ids)}`};
-  return intro('Editorial Desk','Post-stream review')+`<p class="intro">${4-count} reviewed · ${count} remaining &nbsp; / &nbsp; Choose a range for your edit. Sample transcript and chat only.</p>
-  <div class="split editGrid"><section class="panel editPane"><div class="still"><span>${m.tag} / Transcript preview</span><h2>“${m.lines.at(-1)[1]}”</h2><time>${clock(m.lines.at(-1)[0])}</time></div>
+  return intro('Editorial Desk','Post-stream review')+`<p class="intro">${4-count} reviewed · ${count} remaining &nbsp; / &nbsp; Play the animated replay. Adjust the in and out points to preview your cut.</p>
+  <div class="split editGrid"><section class="panel editPane">${playbackCard(d)}
   <div class="padded"><div class="row"><h2>${m.name}</h2><small>${d.end-d.start}s</small></div>
   <div class="range">${['start','end'].map(k=>`<div><small>${k==='start'?'In':'Out'}</small>${tool('trim:'+k+'Less','Decrease '+k,'prev')}<time>${clock(d[k])}</time>${tool('trim:'+k+'More','Increase '+k,'next')}</div>`).join('')}</div>
   <div class="tabs"><div>${[['story','Overview'],['words','Transcript'],['reaction','Audience']].map(([k,l])=>`<button data-do="tab:${k}" aria-pressed="${clipTab===k}">${l}</button>`).join('')}</div></div>
   <div class="read">${section[clipTab]}</div>
-  <div class="actions"><button class="primary" data-do="judge:keep">${icon('check',16)} Keep for edit</button><button class="secondary" data-do="judge:skip">Not useful</button><button class="quiet" data-do="trim:reset">Reset range</button></div></div></section>
+  <div class="actions"><button class="primary" data-do="judge:keep">${icon('check',16)} Keep for edit</button><button class="secondary" data-do="judge:skip">Not useful</button><button class="quiet" data-do="trim:reset">Reset range</button></div>
+  ${clip===0?'<a class="textlink download" href="assets/bridge.mp4" download="Emberfall-bridge.mp4">Download original 24s clip · MP4</a>':''}</div></section>
   <section class="panel padded"><div class="row"><h2>Moments</h2>${undo?'<button class="quiet" data-do="undo">Undo decision</button>':''}</div>
   <input class="input" id="findClip" value="${safe(clipQuery)}" placeholder="Search moments, speech and chat" aria-label="Search moments">
   <div id="queue">${queue()}</div>
@@ -204,7 +206,7 @@ function getAnswer(q){
   const route={luna:'proof:luna',audio:'proof:audio',gift:'proof:gift',raid:'proof:raid',memory:'continuity',clip:'edit:0'};
   modal('Ask L&D',`<p>${safe(q)}</p><h3>${safe(reply)}</h3>${next?`<button class="quiet" data-do="${route[next]}">${next==='memory'?'See Continuity':next==='clip'?'Open moment':'Show proof'} →</button>`:''}${prompts()}`);
 }
-const suggestions=['Who was I supposed to invite?','What did I miss?','Why is my audio quiet?','When did we win?','Where did I leave off?'];
+const suggestions=Session.queries;
 function prompts(){return `<p class="muted">Sample questions · Local replies</p>${suggestions.map((q,i)=>`<button class="option" data-do="ask:${i}">${q} ${icon('next',15)}</button>`).join('')}`}
 function entry(title,form,text,button,desc=''){
   modal(title,`<form id="entry" data-kind="${form}"><p>${desc||'Only stored in this browser. Use fictional details.'}</p><textarea aria-label="${title}" maxlength="240" rows="4" ${form!=='note'?'required':''}>${safe(text)}</textarea><button class="primary" type="submit">${button}</button></form>`);
@@ -221,12 +223,13 @@ function workspaceAction(name,arg){
     case 'proof':proof(arg);break;
     case 'invited':s.invited=!s.invited;refresh();announce(s.invited?'Marked as handled · No invite sent':'Reminder reopened');break;
     case 'continuity':location.hash='memory';break;
-    case 'clear':if(!s.cleared.includes(arg))s.cleared.push(arg);focusNotice='';if(mode==='evidence')mode='promise';refresh();break;
+    case 'clear':if(!s.cleared.includes(arg))s.cleared.push(arg);focusNotice='';if(mode==='evidence')mode='discovery';refresh();break;
     case 'history':modal('Notice history',Object.keys(notices).map(k=>`<button class="option" data-do="proof:${k}">${notices[k][0]} ${icon('next',16)}</button>`).join(''));break;
     case 'event':if(i===19)proof('luna');else if(i>=8&&i<12)proof('audio');else if(i===6||i===7)proof('gift');else if(i===5)proof('raid');else proof('win');break;
     case 'team':modal('Team on duty','<p>You · Owner</p><h3>Confirm discoveries and change protections</h3><p>Nightowl · Moderator</p><h3>Review messages and surface questions</h3><p>These are sample roles. No one is connected to Twitch.</p>');break;
     case 'toggle':r[arg]=!r[arg];refresh();announce('Updated for Playthrough '+(state.active+1));break;
     case 'spam':case 'link':goTest(['you',name==='spam'?'wow wow wow wow':'https://example.com','user']);break;
+    case 'questions':modal('Ask L&D',prompts());break;
     case 'ask':getAnswer(suggestions[i]);break;
     case 'catchup':entry('Viewer summary','catchup',catchup(),'Check draft','Private draft for new arrivals. Nothing posts to chat.');break;
     case 'voice':modal('Sample voice transcript',`<p>“Remember, we need two more bars for the gate.”</p><h3>Who said that?</h3><p>A guest can’t change your memories. This preview uses a sample line and never activates the mic.</p>
@@ -247,7 +250,12 @@ function workspaceAction(name,arg){
     case 'follow':s.following=s.following.includes(person)?s.following.filter(id=>id!==person):[...s.following,person];refresh();announce('Priority chat updated');break;
     case 'note':entry('Private note','note',s.notes[person]||'','Save note');break;
     case 'edit':clip=i;clipTab='story';clipQuery='';if(page()!=='editorial'){location.hash='editorial';break}frame();document.querySelector('.editPane').scrollIntoView({block:'nearest'});break;
-    case 'tab':clipTab=arg;frame();break;
+    case 'tab':{
+      const t=playback?.t,wasPlaying=playback?.active;
+      clipTab=arg;frame();
+      if(playback&&t!=null){seekPlayer(playback,t);if(wasPlaying)startPlayer(playback)}
+      break;
+    }
     case 'trim':{
       const d=s.moments[clip],orig=moments[clip];
       if(arg==='reset'){d.start=orig.start;d.end=orig.end}
@@ -271,7 +279,6 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('submit',e=>{
   const f=e.target;
-  if(f.id==='askBar'){e.preventDefault();const q=f.elements.question.value.trim();if(q)getAnswer(q);else modal('Ask L&D',prompts());return}
   if(f.id!=='entry')return;
   e.preventDefault();
   const [key,index]=f.dataset.kind.split(':'),text=f.querySelector('textarea').value.trim(),r=run();

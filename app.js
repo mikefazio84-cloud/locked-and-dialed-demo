@@ -167,7 +167,8 @@ function study(){
   return `<article><div class="studyHero"><div class="eyebrow">Michael Fazio &nbsp; / &nbsp; AI evaluation case study</div>
     <h1>When does a spoiler stop being a spoiler?</h1>
     <p>I wanted to read chat on a first playthrough without someone giving away the next discovery. The same sentence can spoil a game one minute and be harmless the next. I designed Locked &amp; Dialed to track what the streamer has actually seen.</p>
-    <a class="primary" href="#live">Try the simulator ${icon('arrow',18)}</a></div>
+    <div class="studyActions"><a class="primary" href="#live">Try the simulator ${icon('arrow',18)}</a>
+    <button type="button" class="quiet" data-do="models">Compare local models ↓</button></div></div>
     <div class="stats"><div><strong>181</strong>planned messages</div><div><strong>3</strong>Twitch rehearsals</div><div><strong>9 / 9</strong>matched score pairs</div><div><strong>0</strong>actions on viewers</div></div>
     <div class="copy"><h2>One message, two decisions</h2>
     <p>The demo checks each detail in a message against discoveries the streamer has confirmed on this run. When the player catches up, the same line becomes visible. A hint request only opens the door to the kind of help the player asked for. The original chat stays intact.</p>
@@ -180,9 +181,26 @@ function study(){
     <p>Adjusting sensitivity also changed the model’s assessment. That made it hard to tell whether a decision changed because of the message or the moderator’s preference.</p>
     <p>We separated the two steps. First, score the message. Then apply the streamer’s cutoff. In the final 24-message rehearsal, all nine pairs of model requests and scores matched across settings. This tested consistency. It did not measure overall accuracy.</p>
     <a class="textlink" href="#moderation">Try changing the cutoff ${icon('arrow',16)}</a>
+    <section class="modelStudy" aria-labelledby="models">
+      <div class="eyebrow">Local model evaluation · July 2026</div>
+      <h2 id="models" tabindex="-1">Was a larger model worth the wait?</h2>
+      <p>I ran two Qwen3 models in Ollama on a Mac Studio with an M2 Max and 64 GB of memory. Each model saw the same 98 messages in three runs after warm-up. I reserved 66 messages for evaluation and kept them out of tuning.</p>
+      <table aria-label="Moderation verdicts and response times">
+        <thead><tr><th scope="col">Measure</th><th scope="col">4B</th><th scope="col">8B</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Accuracy · 66 reserved cases</th><td>57.6%</td><td>57.6%</td></tr>
+        <tr><th scope="row">Accuracy · all 98 cases</th><td>56.1%</td><td>57.1%</td></tr>
+        <tr><th scope="row">Median response · warmed up</th><td>1.41 s</td><td>2.24 s</td></tr>
+        </tbody>
+      </table>
+      <p>The larger model took 59% longer and missed the same two severe cases on every run. I kept the smaller model for testing and left enforcement to a person. These figures measure the model alone, before any separate moderation rules.</p>
+      <h3>Why was a small model using 42.55 GB?</h3>
+      <p>The default setting reserved room for 262,144 tokens. I tested five context sizes. At 4,096 tokens, the 4B model used 3.17 GB, a 92.6% reduction. All 196 verdicts matched the default across two runs, including the mistakes.</p>
+      <p>At 1,024 tokens, every test prompt was cut short. I recommended 4,096 to leave room for longer messages.</p>
+    </section>
     <h2>What you can try here</h2>
     <p>Confirm a discovery and watch the original chat line appear. Undo it, or switch playthroughs to see the same line protected again. Then check Luna’s invitation from last stream or replay the bridge win alongside the chat that prompted a clip request.</p>
-    <p>This browser demo uses a fictional game, scripted chat and local rules. Recall, voice transcripts, audience data and editing suggestions illustrate the product design. They were outside the scope of those moderation tests. The figures above come from the separate August 2026 Twitch prototype tests. No live model runs here. Performance with outside streamers remains untested.</p>
+    <p>This browser demo uses a fictional game, scripted chat and local rules. Recall, voice transcripts, audience data and editing suggestions illustrate the product design. They were outside the scope of those moderation tests. The July model comparison and August 2026 Twitch tests were separate experiments. No live model runs here. Performance with outside streamers remains untested.</p>
     <div class="actions"><a class="primary" href="#live">Open Live Companion ${icon('arrow',17)}</a><a href="${repo}" class="quiet" target="_blank" rel="noopener">${icon('git',17)} Demo source</a></div></div></article>`;
 }
 function modal(title,body){
@@ -241,6 +259,7 @@ function action(code){
     case 'examples':modal('Test a message',`<p>Choose a line to check against this playthrough.</p>${[4,0,1,2,3].map(i=>`<button data-do="sample:${i}" class="option">${sample(i)[0]} · ${chatCopy(sample(i)[1])} ${icon('arrow',16)}</button>`).join('')}`);break;
     case 'check':goTest(({falls:createRun().messages[2],passage:sample(4),crown:sample(0),queen:sample(1)})[arg]);break;
     case 'checkSample':case 'sample':$('dialog').close();goTest(sample(n));break;
+    case 'models':$('models').focus({preventScroll:true});$('models').scrollIntoView({block:'start'});break;
     case 'info':modal('About this demo',`<p>Emberfall, its viewers and its stream are fictional. Anti-spoiler chat hides recognized spoilers in your simulated view. The original Twitch chat would stay unchanged.</p><p>Choose a sample with the + button. Simulate a discovery to check the same message again. Simple phrase rules can miss context. Nothing goes to Twitch or an AI service.</p><p>Memories, notes, clip choices and settings stay in this browser when storage is available. Test messages disappear on reload. Voice examples use sample transcripts. No microphone is active.</p><a class="quiet" href="#case-study">Read about the real tests ${icon('arrow',16)}</a>`);break;
     case 'reset':modal('Reset the demo?',`<p>Restore both playthroughs to the waterfall and clear your demo memories, notes, clip choices and settings.</p><div class="actions"><button data-do="confirm" class="primary">Reset both playthroughs</button><button class="secondary" data-do="close">Cancel</button></div>`);break;
     case 'confirm':$('dialog').close();state=initial();resetView();draft='';seconds=4962;filter='all';stopSound();persist();frame();announce('Demo reset');break;

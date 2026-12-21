@@ -67,8 +67,9 @@ function live(){
       <div id="filters" role="group" aria-label="Filter chat"></div>
       <div id="feed"></div>
       <form id="tester">${tool('examples','Try a sample message','plus')}
-      <input id="draft" placeholder="Test a chat message…" aria-label="Test a chat message" autocomplete="off" maxlength="140" value="${safe(draft)}" required>
+      <input id="draft" aria-describedby="ruleNote" placeholder="Test a chat message…" aria-label="Test a chat message" autocomplete="off" maxlength="140" value="${safe(draft)}" required>
       <button type="submit" aria-label="Send test message">${icon('send',18)}</button></form>
+      <p id="ruleNote">Local phrase rules can miss spoilers or flag harmless chat.</p>
     </section></aside>`;
 }
 function feature(){

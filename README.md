@@ -18,6 +18,12 @@ The same memory extends beyond the game. Check last stream’s promise to Luna, 
 
 The demo uses a fictional game, scripted viewers and local rules. The Twitch rehearsals below tested the moderation component separately.
 
+## Comparing local models
+
+In July 2026 I ran Qwen3 4B and 8B with Ollama on a 64 GB M2 Max. Across three warm passes over 98 messages, median response times were 1.41 and 2.24 seconds. Both scored 57.6% verdict accuracy on the 66 reserved cases and missed the same two severe cases on every pass. I kept 4B for further testing and left enforcement to a person.
+
+In a separate five-setting test, reducing the 4B context window from 262,144 to 4,096 tokens cut resident memory from 42.55 to 3.17 GB. All 196 verdicts still matched the default, including errors. These tests measured the local model separately from the simulator and the later Twitch rehearsals.
+
 ## How I evaluated the Twitch prototype
 
 I’m Michael Fazio. I defined the product requirements and acceptance criteria, directed development with Claude and ChatGPT, and reviewed the results of three controlled rehearsals on my own Twitch channel in August 2026. The prototype logged decisions in observation mode and took zero actions on viewers.

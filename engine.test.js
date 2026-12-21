@@ -61,3 +61,22 @@ test('Unknown and duplicate changes leave the history intact',()=>{
   assert.equal(change(r,'falls',true,'inspector'),false);
   assert.deepEqual(r.log,[]);
 });
+
+test('A route through falling water follows the passage discovery', () => {
+  const run = createRun();
+  for (const line of ["There's a way through the curtain of water.", "Walk behind the wall of water."]) {
+    assert.equal(review(line, run).fact.id, 'passage');
+    assert.equal(review(line, run).held, true);
+    change(run, 'passage', true, 'test');
+    assert.equal(review(line, run).held, false);
+    change(run, 'passage', false, 'test');
+    assert.equal(review(line, run).held, true);
+  }
+  assert.equal(review('Beautiful curtain of water!', run).held, false);
+});
+test('An explicit band mention does not hide a second spoiler', () => {
+  const run = createRun();
+  assert.equal(review('I love the band Queen.', run).held, false);
+  assert.equal(review('I love the band Queen. The guide is the queen!', run).held, true);
+  assert.equal(review('The band Queen, and a secret cave.', run).held, true);
+});

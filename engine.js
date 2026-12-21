@@ -39,9 +39,12 @@ const Companion = (() => {
     const t = text.toLowerCase().replace(/[’']/g, '');
     const claims = [];
     if (/\b(moonrise falls|waterfalls?)\b/.test(t)) claims.push('falls');
-    if (/\b(passages?|tunnels?|caves?|secret doors?|hidden paths?|behind (the )?(waterfall|falls))\b/.test(t)) claims.push('passage');
+    const waterRoute = /\b(?:way|path|route|tunnel|door|entrance|passage|go|walk|jump|step|run)\s+(?:through|behind|beyond)\s+(?:the |a )?(?:curtain of water|wall of water|water curtain|waterfalls?|falls)\b/.test(t);
+    if (waterRoute || /\b(passages?|tunnels?|caves?|secret doors?|hidden paths?|behind (the )?(waterfall|falls))\b/.test(t)) claims.push('passage');
     if (/\bcrown\b/.test(t)) claims.push('crown');
-    if (/\bqueen\b/.test(t)) claims.push('queen');
+    // Exclude explicit band references without suppressing a second story reference.
+    const story = t.replace(/\b(?:the )?(?:rock )?band queen\b/g, '');
+    if (/\bqueen\b/.test(story)) claims.push('queen');
     const direct = /\b(go (left|right|up|down)|jump twice|press [abxy]|you (need|have) to|use the|turn (left|right))\b/.test(t);
     const hint = /\b(maybe|try|look (up|down|behind)|hint|you should)\b/.test(t);
     const topic = /\b(jump|climb|look(ing)? up|ledge|crossing|move(ment)?)\b/.test(t) ? 'movement' : 'other';

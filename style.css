@@ -411,3 +411,23 @@ details{margin-top:17px}summary{cursor:pointer;color:var(--purple)}
   #timeline .quiet{font-size:11px}
   .featureCopy .actions .primary{font-size:11px}
 }
+
+.studyActions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.studyActions .quiet{background:#201f2bf2;color:var(--ink)}
+.modelStudy{margin-top:38px;border-block:1px solid var(--line);padding:28px 0 14px}
+.modelStudy h2{scroll-margin-top:115px;margin-top:10px}
+.modelStudy h3{font-size:19px;line-height:1.3;margin:25px 0 10px}
+.modelStudy table{width:100%;border-collapse:collapse;font-size:15px;margin:21px 0;font-variant-numeric:tabular-nums}
+.modelStudy th,.modelStudy td{padding:13px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.modelStudy th:first-child{text-align:left;white-space:normal}
+.modelStudy thead{background:var(--soft);color:var(--purple)}
+.modelStudy tbody th{font-weight:500;color:#cac9d4}
+.modelStudy td{font-weight:650}
+.modelStudy td:nth-child(2){color:var(--green)}
+#tester{margin-bottom:6px}
+#ruleNote{color:var(--muted);font-size:12px;line-height:1.4;padding:0 16px 13px}
+@media(max-width:520px){
+  .modelStudy th,.modelStudy td{padding:11px 6px;font-size:13px}
+  .studyActions{gap:8px}
+  #ruleNote{padding-inline:12px}
+}

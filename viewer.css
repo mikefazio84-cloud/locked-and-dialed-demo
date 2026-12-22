@@ -1,0 +1,206 @@
+/* Audience story. No private streamer controls or future story on the other side. */
+.hosting .channelStamp{display:none}
+.abuseCount{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#ffd3c6;padding:6px 0}
+.abuseCount b{margin-left:auto}
+body.simulator:not(.hosting){
+  --sun:#ffc34e;--edge:#3a4250;--violet:#5b2ad2;--story-ink:#17172a;
+  background:#080b10
+}
+.simulator:not(.hosting) #top{background:#10131a;border-color:#353a45}
+.simulator:not(.hosting) .simBar{min-height:64px}
+.simulator #viewerMode[aria-pressed=true]{background:white;color:#121625;box-shadow:none}
+.simulator:not(.hosting) .streamGrid{
+  margin-top:21px;grid-template-columns:minmax(0,1fr) clamp(345px,29vw,425px);
+  grid-template-rows:auto auto auto;grid-template-areas:"headline chat" "chapters chat" "film chat";
+  gap:16px 22px
+}
+.simulator:not(.hosting) .broadcastArea{display:contents}
+.simulator:not(.hosting) .streamTitle{grid-area:headline;margin:0}
+.simulator:not(.hosting) .streamRoom{grid-area:chat;display:flex;flex-direction:column;background:#12161e;min-height:0}
+.simulator:not(.hosting) .movie{grid-area:film;border-radius:14px}
+#storyHook h1{font-size:clamp(26px,2.65vw,42px);font-weight:750;line-height:1.16;letter-spacing:-.046em;display:block;color:#fbfbff}
+#storyHook em{color:var(--sun);font-style:normal}
+#storyHook p{font-size:clamp(14px,1.07vw,16px);margin-top:6px;color:#d2d8e3;line-height:1.46}
+.simulator:not(.hosting) .storyBox{
+  grid-area:chapters;padding:0;overflow:hidden;border-radius:14px;
+  background:#fffaf0;color:var(--story-ink);border:0
+}
+.storyBox .storyHead{padding:10px 17px;background:var(--sun);color:#17140e}
+.storyBox .storyHead h2{font-size:19px;font-weight:760;gap:9px}
+.storyBox .storyHead h2 svg,.storyBox .storyHead span{color:inherit}
+.storyBox .storyHead h2 span{font-size:14px;line-height:1.3;font-weight:560;padding-left:11px;border-left:1px solid #a4721e;margin-left:3px;letter-spacing:0}
+.storyBox .storyHead>span{font-size:12px;font-weight:630}
+.storyBox .chapterList{margin:0;padding:9px;gap:4px}
+.storyBox .chapterList button{
+  align-items:stretch;text-align:left;justify-content:flex-start;gap:4px;border-radius:9px;
+  padding:9px 11px 11px;color:var(--story-ink);position:relative
+}
+.storyBox .chapterList button:not(:last-child):after{display:none}
+.storyBox .chapterList button+button:not([aria-current=step]):before{content:'';position:absolute;inset:6px auto 6px -3px;width:1px;background:#ddd7c8}
+.storyBox .chapterList button[aria-current=step]+button:before{display:none}
+.storyBox .chapterList button:hover{background:#ffe5a5}
+.storyBox .chapterList button[aria-current=step]{background:#1e2031;color:white}
+.storyBox .chapterList button:focus-visible{outline:3px solid var(--violet);outline-offset:-1px}
+.cueLabel{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:3px}
+.storyBox .chapterList .emblem{margin:0;background:#24283a;width:34px;height:34px;border:0;border-radius:9px;box-shadow:none}
+.storyBox .chapterList [aria-current=step] .emblem{background:#393b53}
+.storyBox .chapterList b{padding:0;letter-spacing:-.017em;font-size:14px;font-weight:710;line-height:1.27;min-height:0;max-width:100%;color:inherit}
+.storyBox .chapterList [aria-current=step] b{color:var(--sun)}
+.storyBox .chapterList time{margin:0;font-size:12px;font-weight:560;color:#545b6b;line-height:1.3}
+.storyBox .chapterList .doneCue time{color:#09614f}
+.storyBox .chapterList small{font-size:12px;line-height:1.36;color:#4c5262;display:block}
+.storyBox .chapterList [aria-current=step] small,.storyBox .chapterList [aria-current=step] time{color:#f2f3fa}
+.playingNow{color:#17131a;background:var(--sun);border-radius:4px;padding:3px 6px;font:730 11px/1.1 Inter,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.playingNow+span,.plotMobile{display:none}
+.channelStamp{position:absolute;top:4.4%;left:calc(2.25% + 72px);display:flex;align-items:center;gap:8px;background:#10101ce6;padding:4px 9px;border-radius:6px;z-index:2;font-size:12px}
+.liveTag.idle+.channelStamp{left:calc(2.25% + 92px)}
+.channelStamp #profilePic{outline:none;width:19px;height:19px}
+.channelStamp>span{display:flex;align-items:center;gap:5px;color:#eaeafa}
+.simulator:not(.hosting) .transport{height:45px;background:#171d28}
+.simulator:not(.hosting) .roomHead{background:#272f3c;padding:15px 18px;border-color:#475163}
+.simulator:not(.hosting) .roomHead h2{font-size:18px;font-weight:700}
+.simulator:not(.hosting) .roomHead svg{color:inherit}
+.simulator:not(.hosting) #protection{background:#103830;color:#97ffd0}
+.simulator:not(.hosting) .feedHolder{min-height:155px}
+.simulator:not(.hosting) #chatBottom{background:#fff;color:#16172b;border:0;border-top:5px solid var(--violet);padding:17px 18px 18px}
+#suggestLine{display:grid;gap:12px}
+#suggestLine #sampleLine{border:none;background:none;width:100%;font-size:16px;line-height:1.42;font-weight:570;letter-spacing:-.01em;padding:0;color:inherit}
+#suggestLine #sampleLine span{margin-bottom:7px;font-size:14px;font-weight:720;color:#5122bc}
+#suggestLine #sampleLine:hover q{text-decoration:underline;text-decoration-color:#8157ed;text-underline-offset:3px}
+#sendExample,#revealAt{display:flex;min-height:41px;align-items:center;justify-content:center;font-weight:675;font-size:14px;background:var(--violet);color:white;border-radius:8px}
+#sendExample:hover,#revealAt:hover{background:#4014a4;color:#fff}
+#chatBottom #sendLine{background:#f6f7fb;border-color:#aeb5c3;margin-top:14px}
+#chatBottom #sendLine:focus-within{border-color:var(--violet);box-shadow:0 0 0 1px var(--violet)}
+#sendLine #myLine{font-size:14px;color:var(--story-ink)}
+#sendLine #myLine::placeholder{color:#525970}
+#chatBottom #sendLine button{background:#222639;color:white}
+#chatBottom #sendLine button:hover{background:#403179}
+.simulator:not(.hosting) #chatBottom :focus-visible{outline-color:#5124a5}
+#receipt .decision{padding:0 0 13px;border-bottom:1px solid #cdd1dd;margin:0 0 12px;color:#00694d}
+#receipt .decision.stop{color:#85420b}
+#receipt .decision.blocked{color:#a31c33;background:#ffe9ed;border:1px solid #ec99aa;border-radius:9px;padding:12px}
+#receipt .decision strong{font-size:17px;padding-right:19px;line-height:1.3}
+#receipt .decision p{color:#353c51;font-size:14px}
+#receipt .decision .sentText{font-weight:540;color:#242840;margin:7px 0;font-size:13px}
+#receipt .decision button:not(#revealAt){color:#5022b9;font-size:13px}
+#receipt .decision #dismissResult{top:1px;right:0;width:23px;height:23px;color:#303446}
+#receipt .decision.blocked #dismissResult{top:9px;right:6px}
+#receipt #revealAt{margin:6px 0 9px;width:100%;gap:6px}
+.withReceipt #suggestLine{display:flex;align-items:center;gap:10px}
+.withReceipt #suggestLine #sampleLine span{font-size:13px;margin:0}
+.withReceipt #suggestLine #sampleLine q{font-size:12px;display:block;line-height:1.4;margin-top:3px}
+.withReceipt #sampleLine span svg:last-child{display:none}
+.withReceipt #sendExample{font-size:12px;flex:none;min-height:35px;padding:0 10px}
+.withReceipt #sendExample svg{display:none}
+.simulator:not(.hosting) #peekNow{background:#13223a;border-color:#304768}
+.simulator:not(.hosting) #peekNow b,.simulator:not(.hosting) #peekNow strong,.simulator:not(.hosting) #peekNow svg{color:#c3dcff}
+
+@media(min-width:981px) and (max-height:850px){
+  .simulator:not(.hosting) .simBar{min-height:57px}
+  .simulator:not(.hosting) .streamGrid{gap:12px 18px;margin-top:14px}
+  #storyHook h1{font-size:clamp(25px,2.4vw,34px)}
+  #storyHook p{font-size:14px;margin-top:4px}
+  .storyBox .storyHead{padding:7px 14px}
+  .storyBox .chapterList button{padding:7px 9px 9px}
+  .storyBox .chapterList .emblem{width:29px;height:29px}
+  .storyBox .chapterList b{font-size:13px}
+  .storyBox .chapterList small{font-size:12px}
+  .storyBox .chapterList{padding:7px}
+  .simulator:not(.hosting) .transport{height:40px}
+}
+@media(max-width:1200px){
+  .storyBox .chapterList button{padding:8px}
+  .storyBox .chapterList .emblem{width:29px;height:29px}
+  .storyBox .chapterList .emblem svg{width:20px}
+  .storyBox .chapterList b{font-size:13px}
+  .storyBox .chapterList time{font-size:11px}
+}
+@media(max-width:1080px){
+  .storyBox .chapterList small{display:none}
+  .storyBox .chapterList{gap:3px;padding:6px}
+  .storyBox .chapterList button{padding:7px}
+  .plotMobile{display:block;font-size:14px;font-weight:550;padding:0 13px 10px}
+  .storyBox .chapterList b{font-size:12px}
+  .storyBox .chapterList time{font-size:11px;gap:1px}
+  #storyHook p{font-size:13px}
+  .channelStamp{font-size:11px}
+  .simulator:not(.hosting) #chatBottom{padding:13px}
+  .simulator:not(.hosting) .streamGrid{gap:13px}
+}
+@media(min-width:821px) and (max-width:980px){
+  .simulator:not(.hosting) .streamGrid{grid-template-columns:minmax(0,1fr) 310px}
+  .storyBox .chapterList .cueLabel{flex-direction:column;margin:0}
+  .storyBox .chapterList button{padding:6px 2px;text-align:center}
+  .storyBox .chapterList time{min-height:18px}
+}
+@media(max-width:820px){
+  .simulator:not(.hosting) .streamGrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"headline" "chapters" "film" "chat";margin-top:12px;gap:12px}
+  .simulator:not(.hosting) .feedHolder{height:clamp(130px,19svh,208px);min-height:0;flex:none}
+  .simulator:not(.hosting) .roomHead{padding:10px 14px}
+  .simulator:not(.hosting) .roomHead h2{font-size:16px}
+  .simulator:not(.hosting) #chatBottom{border-top-width:3px}
+  #suggestLine{display:flex;align-items:center;gap:12px}
+  #suggestLine #sampleLine{font-size:14px}
+  #suggestLine #sampleLine span{margin:0 0 3px;font-size:13px}
+  #suggestLine #sampleLine span svg:last-child{display:none}
+  #sendExample{min-height:39px;padding:0 12px;font-size:13px;flex:none}
+  #sendExample svg{display:none}
+  #sendLine #myLine{font-size:16px}
+  #chatBottom #sendLine{margin-top:9px}
+  .storyBox .chapterList .doneCue time svg{display:none}
+}
+@media(max-width:620px){
+  .simulator:not(.hosting) .streamGrid{gap:10px}
+  #storyHook h1{font-size:clamp(23px,6.25vw,30px)}
+  #storyHook p{font-size:13px;line-height:1.4;margin-top:4px}
+  .storyBox .storyHead{padding:8px 11px}
+  .storyBox .storyHead h2{font-size:16px;gap:6px}
+  .storyBox .storyHead h2 span{font-size:12px;padding-left:8px;margin-left:1px}
+  .storyBox .storyHead>span{font-size:11px;gap:4px}
+  .storyBox .chapterList .cueLabel{flex-direction:column;gap:3px;margin-bottom:0}
+  .storyBox .chapterList{gap:2px;padding:5px}
+  .storyBox .chapterList button{padding:6px 2px;text-align:center;gap:3px}
+  .storyBox .chapterList b{font-size:11px;min-height:28px;text-wrap:balance}
+  .storyBox .chapterList time{font-size:10px;min-height:16px}
+  .storyBox .chapterList .emblem{width:25px;height:25px;border-radius:6px}
+  .playingNow{font-size:10px;padding:1px 5px}
+  .plotMobile{font-size:13px;padding:2px 10px 8px}
+  .simulator:not(.hosting) .transport{height:37px}
+  .channelStamp,.liveTag.idle+.channelStamp{font-size:10px;gap:5px;padding:3px 6px}
+  .channelStamp{left:calc(2.25% + 55px)}
+  .liveTag.idle+.channelStamp{left:calc(2.25% + 73px)}
+  .channelStamp #profilePic{width:15px;height:15px}
+  .simulator:not(.hosting) .feedHolder{height:clamp(100px,14svh,150px)}
+  .simulator:not(.hosting) .roomHead{padding:7px 12px}
+  .simulator:not(.hosting) #chatBottom{padding:10px}
+  #suggestLine #sampleLine{font-size:13px}
+  .simulator:not(.hosting) .simBar{min-height:0}
+  #chatBottom #sendLine{padding:3px}
+  #chatBottom #sendLine button{height:31px}
+}
+@media(max-width:374px){
+  .storyBox .storyHead h2 span{display:none}
+  .storyBox .chapterList b{font-size:10px}
+  #sendExample{padding:0 8px;font-size:12px}
+  .channelStamp>span{display:none}
+}
+
+#suggestLine[hidden]{display:none}
+#storyHook em{white-space:nowrap}
+#startStory{color:var(--sun);text-decoration:underline;font-weight:640;text-underline-offset:3px}
+.simulator:not(.hosting) .chatRow{padding-bottom:calc(9px + var(--row-space,0px))}
+.simulator:not(.hosting) #streamFeed.fadeEarlier{mask-image:linear-gradient(transparent,black 28px)}
+@media(max-width:620px){
+  #storyHook h1{font-size:clamp(21px,5.6vw,30px);text-wrap:balance}
+  .simulator:not(.hosting) .chatRow{padding-bottom:calc(6px + var(--row-space,0px))}
+  .simulator:not(.hosting) .feedHolder{height:clamp(91px,11.8svh,144px)}
+  .simulator:not(.hosting) .streamGrid{gap:8px;margin-top:10px}
+  .storyBox .chapterList .cueLabel{flex-direction:row;justify-content:center;gap:4px}
+  .storyBox .chapterList .emblem{width:21px;height:21px}
+  .storyBox .chapterList .emblem svg{width:16px}
+  .storyBox .chapterList button{padding-block:5px}
+  .playingNow{font-size:9px;padding:2px 3px}
+  .storyBox .storyHead{padding:7px 10px}
+  #storyHook p{line-height:1.32}
+}
+@media(max-width:354px){.storyBox .chapterList .cueLabel{flex-direction:column;gap:2px}}

@@ -41,7 +41,21 @@ const sprites = {
   bear: ['#6bdada','#134b58','#61d3cd','#2ca6ad','.aaa.. abbaa. abbaaa .aaaaa .aaaaa aakkaa aaaaaw .aawwk .aawww ..bbbb'],
   user: ['#acaaff','#3a365c','#9089ff','#6865d7','....aa ...aaa ..aaaa ..awaa ..aaka ...aaa .....b ..aaaa .aaaaa aaaaaa']
 };
+const crests={
+  fox:'<path d="m6 6 6 3 4-1 4 1 6-3-2 13-8 7-8-7Z"/><path d="m11 15 5 6 5-6m-5 6v4"/>',
+  frog:'<path d="M7 23Q5 8 24 7q1 20-17 16l12-11M13 18v-4m4 0h5"/>',
+  owl:'<path d="M23 20A10 10 0 0 1 12 6a10 10 0 1 0 11 14ZM22 6v7m-3.5-3.5h7"/>',
+  ghost:'<circle cx="16" cy="16" r="8"/><ellipse cx="16" cy="16" rx="13" ry="4.4" transform="rotate(-35 16 16)"/>',
+  robot:'<path d="m16 5 10 6v10l-10 6-10-6V11Zm0 6 5 3v5l-5 3-5-3v-5Z"/>',
+  bear:'<path d="M10 25V7h7a6 6 0 1 1 0 12h-3m0-4h3a2 2 0 0 0 0-4h-3"/>',
+  bunny:'<path d="M16 26V16Q6 16 9 6q7 1 7 10 0-9 7-10 3 10-7 10m0 9Q5 25 5 16q9 0 11 9 2-9 11-9 0 9-11 9Z"/>',
+  user:'<circle cx="16" cy="11" r="5"/><path d="M7 26a9 8 0 0 1 18 0"/>'
+};
 function portrait(id) {
+  if(typeof document!=='undefined'&&document.body?.classList.contains?.('simulator')){
+    const [ink,bg]=sprites[id];
+    return `<svg class="portrait" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="background:${bg}">${crests[id]}</svg>`;
+  }
   const [, bg, a,b, rows] = sprites[id];
   const palette = {a,b,w:'#fff5e7',k:'#17152c',p:'#fb8786',q:'#ffb934'};
   const dots = rows.split(' ').map((row,y) => [...row].map((v,x) => v==='.'?'':`<path fill="${palette[v]}" d="M${x+2} ${y+3}h1v1h-1zM${13-x} ${y+3}h1v1h-1z"/>`).join('')).join('');

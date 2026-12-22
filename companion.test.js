@@ -14,7 +14,7 @@ function fixture(storage={}){
   const env=vm.createContext({
     document:{getElementById:id=>nodes[id]??=stub(),querySelector:stub,querySelectorAll:()=>[],
       addEventListener:(k,cb)=>(listeners[k]??=[]).push(cb),body:stub()},
-    window:stub(),location:{hash:'#live'},localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v},
+    window:stub(),location:{hash:'#companion'},localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v},
     matchMedia:()=>({matches:false}),setInterval(){},setTimeout(){},clearTimeout(){}
   });
   const run=script=>vm.runInContext(script,env);
@@ -28,12 +28,26 @@ function fixture(storage={}){
   }
   return {run,act,nav,nodes,save};
 }
-test('Five workspaces and the case study render with persistent navigation',()=>{
+test('Public demo links reach Rayux and archived routes keep the original workspaces',()=>{
+  const {run}=fixture();
+  const routes={'':'case-study','case-study':'case-study',live:'stream',tour:'stream',
+    stream:'stream',streamer:'stream',crown:'stream',companion:'live','original-tour':'tour'};
+  for(const [hash,expected] of Object.entries(routes)){
+    assert.equal(run('location.hash='+JSON.stringify('#'+hash)+';page()'),expected,hash);
+  }
+});
+test('Five workspaces retain their navigation and the case study returns to the interactive demo',()=>{
   const {nodes,nav}=fixture();
   assert.match(nodes.main.innerHTML,/Play blind. Keep chat open/);
-  for(const [id,label] of Object.entries({live:'Recall a promise',memory:'Active memories',community:'Here tonight',moderation:'Decision preview',editorial:'Moments','case-study':'181'})){
+  for(const [id,label] of Object.entries({companion:'Recall a promise',memory:'Active memories',community:'Here tonight',moderation:'Decision preview',editorial:'Moments','case-study':'181'})){
     nav(id);assert.ok(nodes.main.innerHTML.includes(label));
-    assert.match(nodes.top.innerHTML,/Team/);assert.match(nodes.top.innerHTML,/Session protections/);
+    if(id==='case-study'){
+      assert.match(nodes.top.innerHTML,/Interactive demo/);
+      assert.match(nodes.main.innerHTML,/href="#stream">.*Try the simulation/);
+      assert.match(nodes.main.innerHTML,/79 reached the model/);
+    }else{
+      assert.match(nodes.top.innerHTML,/Team/);assert.match(nodes.top.innerHTML,/Session protections/);
+    }
   }
 });
 test('The promise, chat and follow-up agree across reloads',()=>{
@@ -80,7 +94,7 @@ test('Follow status controls priority chat, and notes are escaped',()=>{
   act('filter:priority');assert.match(nodes.feed.innerHTML,/lunabloom/);
   nav('community');act('follow');save('note','<script>test</script>');
   assert.doesNotMatch(nodes.main.innerHTML,/<script>/);
-  nav('live');act('filter:priority');assert.doesNotMatch(nodes.feed.innerHTML,/lunabloom/);
+  nav('companion');act('filter:priority');assert.doesNotMatch(nodes.feed.innerHTML,/lunabloom/);
 });
 test('Editorial time ranges, decisions, auto-advance and undo use one queue',()=>{
   const {act,nav,nodes,run}=fixture();nav('editorial');
@@ -160,7 +174,7 @@ test('An unsupported question cannot turn a promise to Luna into one to Pete',()
 test('The 60-second broadcast rechecks one line per run and preserves the next secret',()=>{
   const {nav,run,nodes,act}=fixture();
   act('learn:queen');const before=run('JSON.stringify(state)');
-  nav('tour');assert.match(nodes.main.innerHTML,/Seek demo/);
+  nav('original-tour');assert.match(nodes.main.innerHTML,/Seek demo/);
   const at=t=>run(`Broadcast.sample(${t})`);
   const line=t=>at(t).chat.find(x=>x.primary);
   assert.equal(line(0),undefined);
@@ -186,7 +200,7 @@ test('A URL with an undiscovered detail stays covered even when link review take
 });
 test('Every chapter and clip has a rendered preview, including a separate original download',()=>{
   const {run,act,nav,nodes}=fixture();
-  nav('tour');
+  nav('original-tour');
   assert.equal(nodes.main.innerHTML.match(/data-do="jump:/g).length,6);
   for(let i=0;i<4;i++){
     nav('editorial');act('edit:'+i);
@@ -196,3 +210,15 @@ test('Every chapter and clip has a rendered preview, including a separate origin
   }
 });
 
+
+test('An unsupported ending never appears in the inspector or gets a clear summary',()=>{
+  const {run,nodes,save}=fixture();
+  run("run().messages.push(['emberfox','The guide in blue dies','fox']); run().index=run().messages.length-1; refresh()");
+  assert.doesNotMatch(nodes.feed.innerHTML,/guide in blue dies/i);
+  const decision=run('inspector()');
+  assert.match(decision,/Message hidden/);
+  assert.doesNotMatch(decision,/guide in blue dies|Reveal message|Simulate discovery/i);
+  save('catchup','The guide in blue dies');
+  assert.match(nodes.dialog.innerHTML,/Message hidden/);
+  assert.doesNotMatch(nodes.dialog.innerHTML,/No unknown facts|guide in blue dies/i);
+});

@@ -1,0 +1,207 @@
+/* Rayux Studio. The interactive broadcast has its own art direction. */
+body.simulator,body.simulator:not(.hosting){--signal:#78efc4;--sun:#ffd07a;--edge:#343c4a;--violet:#5331bf;--neutral:#141920;--paper:#f8f6ef;background:#0b0e13}
+.simulator #top,.simulator:not(.hosting) #top{background:#10141a;border-color:#30343e}
+.simulator .simBar .brand{font-weight:710;letter-spacing:-.055em}
+.simulator .brand span{color:#ac9af5}
+.simulator .views{border:1px solid #363c46;background:#080b10}
+.demoLinks,.demoLinks a,.simFoot>div,.ruleText b,.decisionReason,#showDecision{display:flex;align-items:center;gap:8px}
+.demoLinks{justify-self:end;gap:18px;font-size:13px;font-weight:600}
+.demoLinks span{font-size:11px;color:#bbc4d1;font-weight:650;text-transform:uppercase;letter-spacing:.07em}
+.demoLinks a,.simFoot a{color:#e6e8f2}
+.demoLinks a:hover,.simFoot a:hover{color:var(--signal)}
+.simFoot>div{gap:22px}.simFoot .moreLD{font-size:inherit}
+.simulator .streamGrid .viewport{aspect-ratio:16/9;background:#10131a;overflow:hidden}
+.simulator .viewport canvas{image-rendering:auto}
+.viewport:after{box-shadow:inset 0 -62px 60px -38px #090919bc,inset 0 45px 55px -24px #0b081c75}
+.simulator .gameTitle{position:absolute;right:2.9%;top:5%;font:600 clamp(12px,1vw,17px)/1.15 Georgia,serif;color:#fff5db;text-shadow:0 1px 4px #130e03,0 1px 14px #21130a;letter-spacing:.21em;z-index:2;display:flex;align-items:center;gap:9px}
+.gameTitle:before{content:'';display:block;width:8px;height:8px;transform:rotate(45deg);border:1px solid #ffe3a4;box-shadow:inset 0 0 0 2px #493419;background:#ffe5a6}
+.simulator .channelStamp{left:2.4%;top:4%;gap:6px;background:none;padding:0}
+.simulator .channelStamp>span{display:flex;padding:5px 8px;border-radius:5px;background:#060812c7;color:#fff;gap:5px;font-weight:660;letter-spacing:.01em;font-size:11px}
+.simulator .channelStamp #liveLabel{position:static}
+.simulator .channelStamp #liveLabel:not(.idle){background:#be2139}
+.simulator .streamGrid .camBox{width:26%;aspect-ratio:16/9;left:2.4%;bottom:5%;border:1.5px solid #fcdfae;border-radius:6px;overflow:visible;box-shadow:0 4px 14px #06070880;background:#161b23}
+.viewport .camBox canvas{border-radius:5px}
+.camWord{display:flex;align-items:center;gap:5px;position:absolute;bottom:-8px;left:5%;border-radius:3px;background:#12151c;font-size:clamp(9px,.7vw,12px);color:#fff6e0;font-weight:850;font-style:italic;letter-spacing:.1em;padding:3px 9px 3px 6px;line-height:1}
+.camWord svg{color:var(--sun)}
+.simulator:not(.hosting) .viewport .said,.hosting .streamGrid .said{position:absolute;left:30.5%;bottom:4.9%;max-width:67%;display:flex;align-items:flex-start;flex-direction:column;gap:5px;z-index:2}
+.simulator .viewport .said #subtitles{display:block;position:static;font-size:clamp(13px,1.02vw,17px);font-weight:520;letter-spacing:.002em;max-width:none;padding:6px 10px;line-height:1.43;border-radius:5px;background:#080b11e0}
+.hosting .viewport .said #subtitles{font-size:12.5px;line-height:1.35}
+#heardTag{border-radius:5px;font-weight:600}
+.simulator .transport,.simulator:not(.hosting) .transport{background:#181c24;height:42px}
+.simulator #seekShow{background:linear-gradient(to right,#ffd381 var(--played),#49505e var(--played)) no-repeat center/100% 4px}
+#seekShow::-webkit-slider-thumb{background:#ffd381}
+#seekShow::-moz-range-thumb{background:#ffd381}
+.simulator .streamGrid .movie{border:1px solid #393f4a;background:#121721}
+.simulator:not(.hosting) .streamGrid .storyBox{background:#191d26;color:white;border-radius:12px;box-shadow:inset 0 0 0 1px #363c49}
+.simulator .storyHead{background:var(--sun);padding:8px 14px;color:#221b0f}
+.simulator .storyHead h2{font-size:16px}
+.storyBox .chapterList{padding:7px;gap:5px}
+.storyBox .chapterList button,.storyBox .chapterList button[aria-current=step]{background:none;color:#eaeef5;margin:0;padding:4px;border-radius:6px;line-height:1;justify-content:flex-start;gap:4px}
+.storyBox .chapterList button+button:not([aria-current=step]):before{display:none}
+.storyBox .chapterList button:hover{background:#343b4b}
+.storyBox .chapterList button[aria-current=step]{background:#34323a;box-shadow:inset 0 0 0 1px var(--sun)}
+.storyBox .chapterList .cueLabel{position:relative;display:block;margin:0 0 2px}
+.storyBox .chapterList .cueLabel .emblem{display:block;overflow:hidden;width:100%;height:clamp(38px,3.55vw,57px);border-radius:5px;margin:0}
+.storyBox .chapterList time,.storyBox .chapterList .doneCue time,.storyBox .chapterList [aria-current=step] time{position:absolute;bottom:3px;right:3px;font-size:10px;color:white;padding:3px 5px;border-radius:3px;background:#0d101cdb;line-height:1.1;font-variant-numeric:tabular-nums}
+.storyBox .chapterList time:has(.playingNow){background:none;padding:0}
+.storyBox .chapterList .playingNow{font-size:10px}
+.storyBox .chapterList b,.storyBox .chapterList small{padding-inline:3px}
+.storyBox .chapterList b{font-size:13px}
+.storyBox .chapterList small,.storyBox .chapterList [aria-current=step] small,.storyBox .plotMobile{font-size:11.7px;color:#c1c8d5}
+.storyBox .chapterList small{padding-bottom:4px}
+.sceneThumb{background:url('assets/emberA.png') 0% 0% / 206% auto;display:block;width:100%;height:100%}
+.shot0{background-position:1% 12%}
+.shot1{background-position:1% 86%}
+.sceneThumb:is(.shot2,.shot3,.shot4){background-image:url('assets/emberB.png')}
+.shot2{background-position:99% 13%}
+.shot3{background-position:1% 82%}
+.shot4{background-position:99% 71%}
+.simulator .seenNow .emblem{border-radius:6px;overflow:hidden;width:52px;height:33px}
+.seenNow .sceneThumb{background-size:auto 208%}
+.seenNow .shot0{background-position:5% 2%}.seenNow .shot1,.seenNow .shot3{background-position:5% 98%}
+.seenNow .shot2{background-position:95% 2%}.seenNow .shot4{background-position:95% 98%}
+#mindPanel{background:#f3f2ec;color:#151a23;border:1px solid #f6f2e9;gap:11px}
+.streamGrid #mindPanel h2{color:#181e29;letter-spacing:-.035em}
+.streamGrid #mindPanel h2 svg{color:#5f39bd}
+#heardRule{color:#f4f3fe;background:#353054}
+#mindPanel #heardRule[data-hints=open] small{color:#e3e0f8}
+#mindPanel #heardRule[data-hints=off]{background:#fed58a;color:#2a1b04}
+#mindPanel #heardRule[data-hints=jump]{background:#a8edd5;color:#073725}
+#mindList .secret b{color:#353e50}
+#mindList .secret .mindMark{box-shadow:inset 0 0 0 1.5px #aeb3bf;color:#5a6271}
+#mindList .known .mindMark{background:#166c58;color:#fff}
+#mindPanel #mindList :is(q,small){color:#59606c}
+#mindPanel #mindList small.waits{color:#864000}
+#mindPanel #mindList small.freed{color:#00674b}
+#mindList .linked{background:#ffedc9;box-shadow:inset 0 0 0 1.5px #d99422}
+#mindList .known.linked{background:#ccf2e4;box-shadow:inset 0 0 0 1.5px #279375}
+#mindLine circle{stroke:#3e3422}
+#mindLine circle.open{stroke:#295237}
+#heardRule.linked{box-shadow:0 0 0 2px #f3f2ec,0 0 0 4px #d99422}
+#heardRule[data-hints=jump].linked{box-shadow:0 0 0 2px #f3f2ec,0 0 0 4px #188c68}
+.simulator:not(.hosting) .roomHead{background:#222a35;padding:14px 17px}
+.simulator:not(.hosting) .streamRoom{background:#141922}
+.simulator:not(.hosting) #chatBottom{border-top:3px solid #986cfa;background:#f9faff}
+.simulator:not(.hosting) .chatRow.linked{background:#392d1c}
+.creatorChat b{color:#ffd17b}
+.creatorChat .portrait{background:url('assets/facesRay.png') 8% 0% / auto 305%}
+.creatorChat .portrait,.simulator .personName .portrait{border:1px solid #ffffff21}
+.simulator #assistantPeek:not([hidden]){display:flex;gap:8px;align-items:stretch;margin-top:14px}
+.simulator:not(.hosting) #peekNow{margin:0;border-radius:10px;background:#19212e;border-color:#38485c;min-width:0;flex:1}
+.simulator:not(.hosting) #peekNow :is(b,strong,svg){color:#ccdffa}
+#peekExplain{text-align:left}
+.simulator:not(.hosting) #assistantPeek[data-quiet=true] #peekNow{background:#32271a;border-color:#9a7135}
+.simulator:not(.hosting) #assistantPeek[data-quiet=true] #peekNow span{color:#ffe5b3}
+#showDecision,#jumpReplay{background:#ccbfff;color:#20173e;font-weight:670;font-size:13px;padding:10px 15px;border-radius:9px;gap:7px;align-self:stretch}
+#showDecision:hover,#jumpReplay:hover{background:#e4dcff}
+#timingBar:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:20px;background:#1a2331;border:1px solid #3d5067;padding:12px 15px;margin:0 0 var(--gap);border-radius:12px;scroll-margin:15px}
+#timingBar[data-phase=quiet]{background:#332919;border-color:#bb8d46}
+#timingBar[data-phase=landed]{background:#0f352c;border-color:#306b60}
+.ruleText b{font-size:16px;color:#fff}.ruleText span{display:block;font-size:13px;color:#e3e8ef;margin-top:3px}
+#timingBar label{display:flex;flex-direction:column;color:#d8e1ec;font-weight:540;font-size:12px;gap:4px}
+#timingBar select{font-family:inherit;font-size:13px;font-weight:580;border-radius:6px;color:white;border:1px solid #697386;background:#101620;padding:6px 8px}
+#timingBar #jumpReplay{align-self:center}
+.decisionReason{border-left:3px solid #0b876c;background:#ddf4eb;color:#0d4b3a;font-size:13px;border-radius:3px;padding:8px 10px;line-height:1.4;margin-block:8px}
+.decisionReason svg{flex:none}.decisionReason span{display:block}.deskTitle h1 span{color:#8e96a9;font-weight:450}
+@media(min-width:1181px){
+ #mindList li:not([hidden]){padding-block:9px}
+ #mindPanel h2{margin:1px 0 0}
+ .simulator .streamGrid .chapterList button{padding:5px}
+}
+@media(max-width:1180px){
+ #mindList li:not([hidden]){background:#d2eae1;color:#13332e}
+ #mindList .secret:not([hidden]){background:#fff;box-shadow:0 0 0 1px #c8cbd0 inset}
+ #mindList .secret .mindMark{box-shadow:none}
+ #mindList .secret.linked{background:#ffedc9;box-shadow:inset 0 0 0 1.5px #d99422}
+ #mindPanel #mindList small.waits{color:#392906}
+ .demoLinks span{display:none}
+ #timingBar:not([hidden]){gap:10px;padding:10px}
+ .simulator .streamGrid .camBox{width:24%}
+ .simulator:not(.hosting) .viewport .said,.hosting .streamGrid .said{left:28%;max-width:70%}
+ .stat{padding-inline:14px}
+}
+@media(max-width:980px){
+ #timingBar:not([hidden]){grid-template-columns:1fr 1fr auto}
+ .ruleText{grid-column:1/-1}
+ .demoLinks a{font-size:12px}
+ .deskTitle h1{font-size:21px}
+ .simulator .streamGrid .camBox{width:25%}
+ #peekNow b{display:none}
+}
+@media(max-width:820px){
+ #timingBar:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #timingBar #jumpReplay{grid-column:1/-1}
+ #timingBar label{justify-content:flex-end;align-self:stretch;line-height:1.25}
+ #timingBar select{width:100%;padding:7px 2px;font-size:12px}
+ #assistantPeek:not([hidden]) #peekNow strong{display:none}
+ .simulator .streamGrid .chapterList button{padding:4px}
+ .simulator .storyBox .chapterList .emblem{height:36px}
+}
+@media(max-width:620px){
+ .simulator .gameTitle{font-size:10px;gap:5px}
+ .gameTitle:before{width:6px;height:6px}
+ .simulator .channelStamp>span{font-size:9px;padding:3px 5px}
+ .simulator .streamGrid .camBox{width:25%;bottom:6%;border-width:1px}
+ .camWord{font-size:7px;padding:2px 5px;gap:2px;bottom:-6px}
+ .camWord svg{width:12px}
+ .simulator .viewport .said #subtitles{font-size:11px;line-height:1.35;padding:4px 6px}
+ .simulator .transport,.simulator:not(.hosting) .transport{height:35px}
+ .simulator .storyBox .chapterList{padding:5px;gap:3px}
+ .simulator .storyBox .chapterList b{font-size:11px;overflow-wrap:anywhere}
+ .simulator .storyBox .chapterList .cueLabel{margin:0;display:flex;flex-direction:column}
+ .simulator .storyBox .chapterList .cueLabel .emblem{height:26px;max-width:100%}
+ .simulator .storyBox .chapterList time{position:static;display:flex;justify-content:center;background:transparent;padding:0;height:17px}
+ .storyBox .chapterList time svg{display:none}
+ .simulator .storyHead{padding:6px 10px}
+ .simulator .storyHead h2{font-size:14px}
+ .simulator #assistantPeek:not([hidden]){margin-top:8px}
+ #showDecision{font-size:12px;padding:7px;gap:4px}
+ .simulator .simFoot{flex-wrap:wrap;gap:8px;padding-top:12px}
+ .simFoot>div{width:100%;justify-content:space-between}
+ .demoLinks a{font-size:11px;gap:4px}
+ #mindPanel .mindMark{border-radius:4px}
+ .simulator .simBar .brand{font-size:16px}
+ .deskTitle h1{font-size:19px}
+}
+@media(max-width:365px){
+ .simulator .simBar .brand{font-size:15px}
+ .demoLinks a{font-size:10px}
+ #timingBar label{font-size:11px}
+ .simulator .storyBox .chapterList b{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .simulator *{transition:none!important;animation:none!important}
+}
+#timingBar[data-phase=changed]{background:#352959;border-color:#9074e9}
+.simulator .channelStamp .simPill{display:none;text-transform:uppercase}
+@media(max-width:1180px){
+ .simulator .channelStamp .simPill{display:flex}
+}
+@media(max-width:740px){
+ .hosting .streamGrid .broadcastArea{order:0}
+ .simulator .streamGrid .camBox{bottom:6%}
+}
+@media(max-width:620px){
+ .simulator:not(.hosting) .roomHead{padding:9px 12px}
+ .simulator #mindPanel{gap:6px;padding:8px}
+ .simulator #mindList li:not([hidden]){padding:3px 6px 3px 4px}
+ .simulator:not(.hosting) #chatBottom{padding:9px}
+ .simulator:not(.hosting) .feedHolder{height:clamp(88px,11.2svh,119px)}
+ .simulator .streamGrid .chatRow{font-size:12.5px;line-height:1.45}
+ .simulator:not(.hosting) .streamGrid{gap:7px}
+ .simulator:not(.hosting) .streamRoom .roomHead h2{font-size:15px}
+ #chatBottom #sendLine{margin-top:7px}
+}
+@media(min-width:1181px) and (max-height:800px){
+ #mindList li:not([hidden]){padding-block:5px}
+ .simulator:not(.hosting) .storyBox .chapterList .cueLabel .emblem{height:35px}
+ .simulator:not(.hosting) .storyBox .chapterList small{display:none}
+ .simulator:not(.hosting) .storyBox .plotMobile{display:block;margin:0 12px 9px}
+ .simulator:not(.hosting) .storyBox .storyHead{padding-block:5px}
+ .simulator:not(.hosting) .storyBox .chapterList{padding:5px}
+ .simulator:not(.hosting) .chatRow{padding-block:7px}
+ .simulator:not(.hosting) #chatBottom{padding:12px 14px}
+ .simulator:not(.hosting) .streamGrid{margin-top:12px;gap:11px 18px}
+ .simulator #assistantPeek:not([hidden]){margin-top:10px}
+ .simulator #peekNow{padding-block:9px}
+}

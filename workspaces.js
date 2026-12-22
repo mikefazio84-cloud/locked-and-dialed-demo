@@ -26,8 +26,8 @@ function shell(p){
   const title=navs.find(item=>item[0]===p)?.[2]||'Case study';
   document.title=(p==='live'?'Anti-spoiler chat':title)+' | Locked & Dialed · Michael Fazio';
   $('top').innerHTML=`<div class="bar">
-    <a class="brand" href="#live"><img src="assets/mark.svg" width="31" height="33" alt="">Locked <span>&amp;</span> Dialed</a>
-    <nav aria-label="Workspace">${navs.map(([id,g,label])=>`<a href="#${id}" ${id===p?'aria-current="page"':''}>${icon(g,18)}${label}</a>`).join('')}</nav>
+    <a class="brand" href="#stream"><img src="assets/mark.svg" width="31" height="33" alt="">Locked <span>&amp;</span> Dialed</a>
+    <nav aria-label="Workspace"><a href="#stream">${icon('game',18)} Interactive stream</a>${navs.map(([id,g,label])=>`<a href="#${id==='live'?'companion':id}" ${id===p?'aria-current="page"':''}>${icon(g,18)}${label}</a>`).join('')}</nav>
     <div class="railGroup"><div class="railHead">Team <button data-do="team">2 online</button></div>
     <button class="team" data-do="team">${portrait('user')} You <small>Owner</small></button>
     <button class="team" data-do="team">${portrait('owl')} Nightowl <small>Mod</small></button></div>
@@ -54,7 +54,7 @@ function live(){
     <div class="motes" aria-hidden="true">${Array.from({length:22},(_,i)=>`<i style="left:${(i*71)%100}%;bottom:${(i*17)%49}%;animation-delay:-${i*.47}s;animation-duration:${4+i%5}s"></i>`).join('')}</div>
     <div class="hud"><div class="liveLabel"><i></i> DEMO</div><span id="time">${clock(seconds)}</span><span>${icon('eye',15)} 1,284</span></div>
     <div class="headline"><h1>Play blind. Keep chat open.</h1><p>Locked &amp; Dialed hides spoilers from your view until you discover them in this playthrough. Then the same message becomes safe to read.</p>
-    <div class="launch"><a class="primary" href="#tour">${icon('play',16)} Watch the 60-second demo</a><a class="quiet" href="#case-study">How I tested it ${icon('arrow',14)}</a></div></div>
+    <div class="launch"><a class="primary" href="#original-tour">${icon('play',16)} Watch the 60-second demo</a><a class="quiet" href="#case-study">How I tested it ${icon('arrow',14)}</a></div></div>
     <div class="sceneBottom"><div class="row">Emberfall <span>·</span> ${switcher()}</div><div id="controls"></div></div>
     </section>
     <div class="panel feature">${actions()}
@@ -113,7 +113,7 @@ function chat(){
   $('filters').innerHTML=Object.entries({all:'All',priority:'Priority',held:'Review',allowed:'Allowed'}).map(([k,v])=>`<button data-do="filter:${k}" aria-pressed="${filter===k}">${v}${k==='held'?'<span>'+count+'</span>':''}</button>`).join('');
   $('feed').innerHTML=lines.filter(l=>filter==='priority'?follow.includes(l.name)||[5,6,8,9,10,11].includes(l.id):filter==='all'||(filter==='held')===l.result.held).map(l=>{
     const {id,stamp,msg,av,name,result:c,idx}=l, chosen=selectedId===id||ids.includes(id);
-    const tag=c.held?`<span class="tag">${c.kind}</span>`:filter==='priority'?`<small>${follow.includes(name)?'Followed':'Noticed'}</small>`:'';
+    const tag=c.held?`<span class="tag">${c.kind==='Unconfirmed'?'Held':c.kind}</span>`:filter==='priority'?`<small>${follow.includes(name)?'Followed':'Noticed'}</small>`:'';
     return `<button class="message ${c.held?'held':''}" data-do="${idx>=0?'pick:'+idx:'event:'+id}" aria-pressed="${chosen}">
       ${portrait(av)}<span class="msgbody"><span class="byline"><span class="author" style="color:${sprites[av][0]}">${safe(name)}</span>${tag}
       <time>${stamp?clock(stamp):'Test'}</time></span><span class="bodytext">${chatCopy(msg)}</span></span></button>`;
@@ -137,6 +137,7 @@ function timeline(){
 function policies(){
   return moderation().replace('Change the cutoff for unsolicited advice. Watch which decisions change and which scores stay the same.', 'Spoilers stay hidden in your view. You decide how much advice to allow. Changing the cutoff leaves the message’s score intact.').replace('<div class="levels"','<div class="row prot">Review unsolicited advice '+toggle('backseat','Review unsolicited advice')+'</div><div class="levels"')+
     `<section class="panel padded bottomPanel"><h2>Community safety</h2>
+    <div class="setting"><div><h3>Abuse filter</h3><p>Rejects recognized profanity, personal attacks and threats before chat.</p></div><b>Always on</b></div>
     <div class="setting"><div><h3>Repeated words</h3><p>Review four consecutive repeats in one message.</p></div>${toggle('safety','Repeated words')}</div>
     <div class="setting"><div><h3>Check shared links</h3><p>Flag URLs for a human to review. No link scanning or automatic removal.</p></div>${toggle('links','Check shared links')}</div>
     <div class="actions"><button class="quiet" data-do="spam">Try a repeated message</button><button class="quiet" data-do="link">Try a link</button><a href="#memory" class="quiet">Correct progress →</a></div></section>`;
@@ -199,7 +200,7 @@ function proof(k){
   else {focusNotice=k;mode='evidence';filter='all';goLive();}
 }
 function goLive(){
-  if(page()!=='live'){location.hash='live';return}
+  if(page()!=='live'){location.hash='companion';return}
   frame();$('inspector').scrollIntoView({block:'nearest'});
 }
 function getAnswer(q){
@@ -286,7 +287,11 @@ document.addEventListener('submit',e=>{
   if(!text&&key!=='note')return;
   $('dialog').close();
   if(key==='catchup'){
-    const unknown=Companion.assess(text).claims.some(id=>!r.known.includes(id));
+    const a=Companion.assess(text);
+    if(a.unconfirmed){
+      modal('Viewer summary','<h3>Message hidden</h3><p>This draft needs review. Nothing was posted.</p>');return;
+    }
+    const unknown=a.claims.some(id=>!r.known.includes(id));
     modal('Viewer summary',`<h3>${unknown?'Check for an undiscovered detail':'No unknown facts matched'}</h3><p>${safe(text)}</p><small>Phrase check only. Nothing was posted.</small>`);return;
   }
   if(key==='note')sess().notes[person]=text;

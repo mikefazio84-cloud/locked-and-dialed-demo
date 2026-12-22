@@ -50,14 +50,18 @@ const Broadcast = (() => {
 })();
 
 function masked(text,r=run()){
-  return r.spoilers!==false && Companion.assess(text).claims.some(k=>!r.known.includes(k));
+  const a=Companion.assess(text);
+  return a.unconfirmed||r.spoilers!==false && a.claims.some(k=>!r.known.includes(k));
 }
 function chatCopy(text){
+  if(review(text,run()).kind==='Unconfirmed')return '<span class="shielded">Message hidden</span>';
   if(masked(text))return `<span class="shielded">${icon('hide',14)} Spoiler hidden in your view</span>`;
   if(review(text,run()).kind==='Backseating')return `<span class="shielded">${icon('hide',14)} Unrequested advice hidden</span>`;
   return safe(text);
 }
 function maskedInspector(c,name,av){
+  if(c.kind==='Unconfirmed')return `<div class="coverCase"><h2>Message hidden</h2>
+    <p>This message stays out of your chat.</p><div class="pager">${tool('prev','Previous message','prev')}${tool('next','Next message','next')}</div></div>`;
   const r=run(), selectedFact=c.claims.find(k=>!r.known.includes(k));
   const passage=selectedFact==='passage'&&r.known.includes('falls');
   const next=selectedFact==='crown'&&r.known.includes('passage');
@@ -90,7 +94,7 @@ function filmSurface(){
   </div>`;
 }
 function tour(){
-  return `<div class="watchHead"><a class="brand" href="#live"><img src="assets/mark.svg" alt="" width="31" height="33">Locked <span>&amp;</span> Dialed</a><span>60-second demo</span><a href="#live" class="quiet">Exit ${icon('close',17)}</a></div>
+  return `<div class="watchHead"><a class="brand" href="#case-study"><img src="assets/mark.svg" alt="" width="31" height="33">Locked <span>&amp;</span> Dialed</a><span>60-second demo</span><a href="#stream" class="quiet">Exit ${icon('close',17)}</a></div>
    <div class="watchGrid"><section class="watchFilm panel">${filmSurface()}${playControls(60,0,'demo')}</section>
     <section class="panel readout"><div id="narration" aria-live="polite"></div></section>
     <aside class="panel streamChat"><div class="row"><h2>${icon('chat',18)} Your chat</h2><span class="sim"><i></i> Simulation</span></div>
@@ -119,7 +123,7 @@ function narrate(v){
   const [,k,title,copy]=v.scene;
   const call=v.t>=60?'':v.cut?'':v.second?'Same viewer · Same line · Different playthrough':v.t>=26&&v.t<39?'One message revealed · One still hidden':v.t>=5&&v.t<21.5?'Only your view changes. The message stays on Twitch.':'';
   return `<div class="eyebrow">${icon('spark',16)} ${k}</div><h1>${title}</h1><p>${copy}</p>${call?`<small>${call}</small>`:''}
-    ${v.t>=60?'<div class="actions"><a class="primary" href="#live">Try it yourself</a><a class="quiet" href="#editorial">Review the clip →</a></div>':''}`;
+    ${v.t>=60?'<div class="actions"><a class="primary" href="#stream">Try it yourself</a><a class="quiet" href="#editorial">Review the clip →</a></div>':''}`;
 }
 let playback=null;
 function endPlayback(){
@@ -216,4 +220,3 @@ window.addEventListener('keydown',e=>{
     e.preventDefault();seekPlayer(playback,playback.t+(e.key==='ArrowRight'?5:-5));
   }
 });
-

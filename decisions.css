@@ -1,0 +1,152 @@
+/* Keep one decision in view and put its evidence beside the action. */
+.simulator .demoLinks .authorLink{display:flex;flex-direction:column;align-items:flex-end;gap:2px;line-height:1.28}
+.simulator .authorLink b{font-size:14px;font-weight:650}
+.simulator .demoLinks .authorLink span{display:flex;align-items:center;gap:6px;color:#c0b2ff;font-size:12px;font-weight:550;text-transform:none;letter-spacing:0}
+.simulator .authorLink:hover span,.simulator .simFoot .resultLink:hover{color:var(--signal)}
+.simulator .simFoot .resultLink{color:#c7bcff}
+.simulator .channelStamp .simPill{display:flex}
+#chatBottom #receipt .decision .flowActions .guideAction{justify-content:center;
+ display:flex;gap:6px;flex:1 1 auto;background:#5533bd;color:white;border-radius:8px;font-weight:650;
+ min-height:43px;padding:7px 10px;margin:0;font-size:14px;transition:none}
+#chatBottom #receipt .decision .flowActions .guideAction:hover{background:#432699}
+#chatBottom #receipt .decision .flowActions button.guideAlt{flex:none;display:inline-flex;width:auto;padding:5px 2px;background:none;color:#51358f;margin:0;font-size:13px;font-weight:610;transition:none}
+#receipt .decision .flowActions .guideAlt:hover{text-decoration:underline}
+#receipt .decision #againLine.retryCopy{position:absolute;top:0;right:29px;width:28px;height:24px;display:flex;align-items:center;justify-content:center}
+#receipt .decision:has(.retryCopy) strong{padding-right:56px}
+#receipt .decision.tipDecision strong{color:#3e288c}
+.hosting .replyActions .reviewWork{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:640;color:#4d309b}
+.hosting .replyActions :is(#continueRun,.nextPending){color:#503394}
+.hosting .answered .replyActions :is(#continueRun,.nextPending){color:white}
+.hosting .whyFirst{font-size:14px;line-height:1.42;color:#453c60;margin-bottom:9px}
+.hosting .whyFirst b{color:#513baa;margin-right:5px}
+.hosting .priorityCopy{font-size:14px;color:#dad8ec;line-height:1.5;margin:0 0 13px}
+.hosting .whyFirst~.replyPreview{margin-block:11px}
+.hosting .deskFeature:has(.whyFirst) .eventMeta{margin-bottom:7px}
+.hosting .deskFeature:has(.whyFirst) #eventTitle{margin-bottom:8px}
+.hosting .deskTools #storyReturn{color:#d4ccff;border-color:#615388}
+.hosting #timingBar:not([hidden]){grid-template-columns:minmax(0,1fr) repeat(4,auto);gap:14px}
+.hosting #timingBar select{min-width:0;max-width:100%}
+.hosting #timingBar label{min-width:0}
+@media(min-width:1101px) and (max-height:850px){
+ body.simulator:not(.hosting) :is(.simMain,.simFoot,.simBar){width:min(94%,clamp(1024px,calc(155svh - 10px),1270px))}
+}
+@media(max-width:1160px){
+ .hosting #timingBar:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:9px}
+ #timingBar .ruleText{grid-column:1/-1}
+}
+@media(max-width:820px){
+ .hosting #timingBar:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hosting #timingBar #jumpReplay{grid-column:auto;align-self:end}
+ .hosting #timingBar label:first-of-type{grid-column:1/-1}
+ .hosting #timingBar #jumpReplay{grid-column:1/-1}
+ .hosting #deskHeader:has(#storyReturn){flex-wrap:wrap;gap:9px}
+ .hosting #deskHeader:has(#storyReturn) .deskTitle{flex-direction:row;align-items:center;gap:10px}
+ .hosting .deskTools:has(#storyReturn){flex-wrap:wrap}
+ .simulator .simFoot{flex-wrap:wrap;gap:12px}
+ .simulator .simFoot>div{gap:10px 16px;flex-wrap:wrap}
+ .simulator .simFoot .resultLink{flex:1 0 100%}
+ .simulator .authorLink b{font-size:12px}
+ .simulator .demoLinks .authorLink span{font-size:11px;gap:3px}
+ body.simulator:not(.hosting) .streamGrid{
+    grid-template-areas:"headline" "film" "chapters" "chat";gap:9px;margin-top:10px}
+ .simulator:not(.hosting) .streamGrid .chapterList{padding:4px 6px}
+ .simulator:not(.hosting) .streamGrid .chapterList button{gap:3px;padding:3px 1px}
+ .simulator:not(.hosting) .streamGrid .chapterList .emblem{height:27px}
+ .simulator:not(.hosting) .storyHead{padding:5px 10px 0}
+ .simulator:not(.hosting) .storyHead h2{font-size:12px}
+ .simulator:not(.hosting) .storyHead>span{font-size:11px}
+ .simulator:not(.hosting) .streamRoom .feedHolder:not(:has(.queued,.celebrating)){height:clamp(78px,calc(100svh - 56vw - 500px),150px)}
+ .simulator:not(.hosting) .streamRoom .feedHolder:has(.pastPassage):not(:has(.queued,[data-at="54"].celebrating,[data-at="74"].celebrating)){height:116px;min-height:0}
+ .simulator:not(.hosting) .streamRoom .flowBox{scroll-margin-bottom:12px}
+ .simulator:not(.hosting) .streamRoom .roomHead{padding:5px 13px}
+ .simulator:not(.hosting) .streamRoom #chatBottom #suggestLine:not([hidden]){flex-direction:row;align-items:center;gap:10px}
+ .simulator:not(.hosting) .streamRoom #sendExample{max-width:35%;padding:6px;font-size:13px}
+ .simulator:not(.hosting) .streamRoom .flowBox{min-height:0}
+ .simulator:not(.hosting) .streamRoom #chatBottom #suggestLine #sampleLine{font-size:14px;line-height:1.32}
+ .simulator:not(.hosting) .streamRoom #sampleLine{line-height:1.3}
+ .simulator:not(.hosting) .streamRoom #sampleLine span{font-size:12.5px}
+}
+@media(max-width:620px){
+ .simulator .demoLinks .authorLink span{font-size:10.5px}
+ .simulator .demoLinks .authorLink b{font-size:11.5px}
+ .simulator:not(.hosting) .streamGrid .chapterList button b{font-size:10.5px}
+ .simulator:not(.hosting) .streamGrid .chapterList .cueLabel time{position:absolute;right:0;bottom:0;font-size:9px;height:auto;padding:1px 3px}
+ .simulator:not(.hosting) .streamGrid .chapterList .cueLabel{position:relative}
+ .simulator:not(.hosting) .streamRoom #streamFeed .chatRow:not(.partyRow){padding-block:6px}
+ .simulator:not(.hosting) .streamRoom #streamFeed .chatRow .portrait{top:3px}
+ .simulator:not(.hosting) .streamGrid #storyHook h1{font-size:clamp(18px,5.3vw,25px)}
+ .simulator:not(.hosting) .streamGrid #storyHook p{font-size:12.5px;line-height:1.32}
+ .simulator:not(.hosting) .streamRoom .feedHolder:not(:has(.queued,.celebrating)){height:clamp(66px,calc(100svh - 53vw - 526px),148px)}
+ .hosting .deskTools:has(#storyReturn){width:100%;justify-content:space-between}
+ .hosting .deskTools #storyReturn{order:3}
+ .hosting .deskTools #storyReturn svg{display:none}
+ .hosting .streamGrid .whyFirst{font-size:13px}
+ .hosting .replyActions button{font-size:13px}
+ .hosting .replyActions .nextPending,.hosting .replyActions #continueRun{padding-inline:6px}
+}
+@media(max-width:620px) and (max-height:760px){
+ body.simulator:not(.hosting) .streamGrid{gap:6px;margin-top:7px}
+ .simulator:not(.hosting) .streamGrid .chapterList .emblem{height:22px}
+ .simulator:not(.hosting) .streamGrid .chapterList button{padding-block:2px}
+ .simulator:not(.hosting) .streamRoom #chatBottom{padding-block:8px}
+ .simulator:not(.hosting) .streamRoom #chatBottom #suggestLine:not([hidden]){gap:8px}
+ .simulator:not(.hosting) .streamRoom #chatBottom #suggestLine #sampleLine{font-size:13px}
+ .simulator:not(.hosting) .streamRoom #sampleLine span{font-size:12px}
+ .simulator:not(.hosting) .streamRoom #sendExample{max-width:34%;padding:6px;font-size:13px}
+ .simulator:not(.hosting) .streamRoom #streamFeed{padding-block:2px}
+}
+@media(max-width:400px){
+ .simulator .demoLinks .authorLink span{font-size:10px}
+ .simulator .demoLinks .authorLink span svg{display:none}
+ #chatBottom #receipt .decision .flowActions .guideAction,#chatBottom #receipt .decision .flowActions button.guideAlt{font-size:12.5px}
+ .simulator .flowActions .guideAction svg{display:none}
+ .hosting .deskTools:has(#storyReturn){gap:3px}
+ .hosting .deskTools:has(#storyReturn) button{flex:auto;font-size:11.5px;padding:4px}
+}
+@media(max-width:350px){
+ .simulator .demoLinks .authorLink span{max-width:140px;text-align:right;line-height:1.15}
+ .hosting .deskTools:has(#storyReturn) button{font-size:10.5px}
+ .hosting .replyActions button,.hosting .sentAck{font-size:11.5px}
+ .simulator:not(.hosting) .streamGrid .chapterList button b{font-size:10px}
+}
+@media(max-height:630px) and (max-width:500px){
+ .simulator:not(.hosting) .streamGrid .chapterList .emblem{display:none}
+ .simulator:not(.hosting) .streamGrid .chapterList .cueLabel time{position:static;font-size:10px}
+ .simulator:not(.hosting) .streamRoom .feedHolder:not(:has(.queued,.celebrating)){height:37px}
+ .simulator:not(.hosting) .streamGrid #storyHook p{display:none}
+ .simulator:not(.hosting) .streamGrid .roomHead{display:none}
+ .simulator:not(.hosting) .streamGrid .chapterList{padding:3px 5px}
+ .simulator:not(.hosting) .streamRoom .feedHolder:not(:has(.queued,.celebrating)) #streamFeed .chatRow{font-size:12px;padding-block:1px}
+ .simulator:not(.hosting) .streamRoom #chatBottom #suggestLine #sampleLine{font-size:12.5px}
+}
+body.readingStudy{padding:0;background:#0b0e13}
+.readingStudy #top{position:static;width:100%;border:0;border-bottom:1px solid #30343e}
+.readingStudy .wrap{max-width:1120px}
+.studyTop{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:65px}
+.studyTop>a:last-child{display:flex;gap:6px;align-items:center;font-size:14px;color:#d1c6ff;font-weight:620}
+.readingStudy .studyHero{background:linear-gradient(90deg,#111521 0%,#111521f5 33%,#111521c5 52%,#11152119 85%),url(assets/emberA.png) left top / 200% auto no-repeat,#10141d;padding:clamp(24px,4vw,50px)}
+.readingStudy .studyHero p{max-width:540px;color:#f0f0f8;line-height:1.52}
+.readingStudy .studyHero .eyebrow{color:#d0c3ff}
+.readingStudy .studyHero h1{max-width:580px;line-height:1.04}
+.readingStudy .studyHero strong{color:#ffdc95}
+.readingStudy .studyActions .quiet{padding:10px 14px;border:1px solid #666683;border-radius:9px;background:#24253a;color:#edeaff}
+.readingStudy .studyActions .quiet:hover{background:#3a3459}
+.readingStudy .stats{padding-block:24px}
+@media(max-width:940px){
+ .readingStudy .studyHero{background:linear-gradient(90deg,#111521f9,#111521bb),url(assets/emberA.png) left top / auto 204% no-repeat}
+ .readingStudy .studyHero p{font-size:15px;margin-block:14px}
+ .readingStudy .studyHero h1{font-size:clamp(28px,5.6vw,42px)}
+ .readingStudy .studyHero .eyebrow{letter-spacing:.05em}
+ .readingStudy .studyTop{min-height:56px}
+ .studyTop>a:last-child{font-size:12px;gap:3px}
+}
+@media(max-width:540px){
+ .readingStudy .studyHero{padding:20px 16px}
+ .readingStudy .studyActions{display:flex;flex-wrap:wrap;gap:9px}
+ .readingStudy .studyActions>*{width:100%;justify-content:center}
+ .readingStudy .studyHero p{font-size:14px}
+ .readingStudy .stats{gap:14px;padding-block:16px}
+ .readingStudy .stats strong{font-size:22px}
+ .readingStudy .stats div{font-size:12px}
+ .readingStudy .foot{flex-wrap:wrap}
+}

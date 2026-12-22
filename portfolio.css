@@ -1,0 +1,103 @@
+/* The evaluation and the simulation have separate entrances. */
+.readingStudy {background:#0b0e14;color:#f6f7fc}
+.readingStudy #top{background:#0e121a}
+.readingStudy #main.wrap{margin-top:22px}
+.readingStudy .studyHero{
+ background:linear-gradient(90deg,#111624 0%,#111624fc 32%,#111624d4 48%,#11162406 85%),
+ url(assets/emberA.png) 0 -2px / 201% auto no-repeat,#111624;
+ padding:clamp(36px,3.8vw,54px);
+ border-color:#343b4a;position:relative}
+.readingStudy .byline{display:flex;align-items:center;gap:13px;font-size:15px;font-weight:540;color:#c7baff}
+.readingStudy .byline b{font-size:17px;letter-spacing:-.02em;color:#fff}
+.readingStudy .byline span{padding-left:13px;border-left:1px solid #686087}
+.readingStudy .studyHero h1{margin:24px 0 18px;line-height:1.01;font-weight:755;letter-spacing:-.054em;font-size:clamp(48px,5.3vw,68px);max-width:690px}
+.readingStudy .studyHero h1 em{font-style:normal;color:#ffd180}
+.readingStudy .studyHero p{margin:0;max-width:498px;font-size:16px;line-height:1.54;color:#e6e7f0;text-wrap:pretty}
+.readingStudy .studyHero .takeaway{font-weight:625;color:white;margin:11px 0 23px;max-width:485px}
+.readingStudy .primary{background:#6543d9;display:inline-flex;gap:8px;min-height:44px;align-items:center;padding:11px 18px;border-radius:9px;font-size:15px;font-weight:630}
+.readingStudy .primary:hover{background:#7652ed}
+.readingStudy .studyActions .quiet{font-size:14px;min-height:44px}
+.scopeNote{color:#c9c8de;font-size:13px;margin-top:13px;line-height:1.45;max-width:470px}
+.readingStudy .rehearsals{display:grid;grid-template-columns:1fr 1.5fr;gap:7%;padding:47px 3.5% 46px}
+.readingStudy .eyebrow{color:#bcb1ff;letter-spacing:.085em;line-height:1.5}
+.readingStudy :is(.rehearsals,.tryStory) h2{font-size:clamp(26px,2.5vw,33px);letter-spacing:-.044em;line-height:1.14;margin:0 0 16px;text-wrap:balance}
+.readingStudy #tests{scroll-margin-top:48px}
+.readingStudy :is(.rehearsals,.tryStory) p{font-size:15.5px;line-height:1.57;color:#c2c7d5;margin:0 0 14px;text-wrap:pretty}
+.readingStudy .rehearsals p b{font-weight:640;color:#f0f1fc}
+.readingStudy .compareLink,.studyExplore a{font-weight:600;font-size:14px;color:#c2b6ff;line-height:1.4;display:inline-flex;align-items:center;gap:5px;text-align:left;padding:4px 0}
+.readingStudy .compareLink:hover,.studyExplore a:hover{color:#fff}
+.testRecord{margin:0;padding:0;list-style:none}
+.testRecord li{display:grid;grid-template-columns:42px 1fr;gap:12px;padding:20px 0 18px;border-top:1px solid #2a313e}
+.testRecord li:first-child{padding-top:0;border-top:0}
+.testRecord li:last-child{padding-bottom:0}
+.testRecord li>span{display:block;font:600 17px/1.4 ui-monospace,monospace;color:#ffce79}
+.testRecord h3{font-size:19px;line-height:1.25;font-weight:660;letter-spacing:-.025em;margin:0 0 7px;color:#fafaff}
+.readingStudy .rehearsals .testRecord p{font-size:15px;margin:0}
+.readingStudy .tryStory{border:1px solid #394449;border-radius:16px;padding:34px 4%;background:linear-gradient(90deg,#0b2125 12%,#0c2026 20%,#0c2026fa 42%,#08111922),url(assets/emberA.png) right top / 168% auto no-repeat,#0b2125}
+.readingStudy .tryStory .eyebrow{color:#88dcc8}
+.readingStudy .tryStory>div{max-width:518px}
+.readingStudy .tryStory p{color:#dfedef;margin-bottom:20px}
+.readingStudy .tryStory .primary{background:#9be4cf;color:#0d3636}
+.readingStudy .tryStory .primary:hover{background:#c2f3e6}
+.readingStudy .copy{max-width:760px}
+.readingStudy .modelStudy{border-top:0;padding:6px 0 14px}
+.readingStudy .studyExplore{display:flex;gap:5px 20px;flex-wrap:wrap}
+.readingStudy a:focus-visible,.readingStudy button:focus-visible{outline:2px solid #ffdc93;outline-offset:4px}
+@media(max-width:1060px){
+ .readingStudy .studyHero{background:linear-gradient(90deg,#101523 0%,#101523ec 38%,#10152355),url(assets/emberA.png) left top / auto 207% no-repeat}
+ .readingStudy .rehearsals{padding-inline:2%;gap:5%}
+}
+@media(max-width:800px){
+ .readingStudy .rehearsals{display:block;padding:30px 3%}
+ .readingStudy .testRecord{margin-top:26px}
+ .readingStudy .studyHero{padding:32px}
+ .readingStudy .tryStory{background:linear-gradient(90deg,#0b2125,#0c2026d1 65%,#08111988),url(assets/emberA.png) right top / auto 202% no-repeat}
+ .readingStudy .studyHero p{font-size:15px}
+}
+@media(max-width:570px){
+ .readingStudy #main.wrap{margin-top:12px}
+ .readingStudy .studyHero{padding:23px 18px 19px;background:linear-gradient(180deg,#10152122,#101521bc 37vw,#101521 57vw),linear-gradient(90deg,#101521f8,#10152133),url(assets/emberA.png) left top / 230% auto no-repeat}
+ .readingStudy .byline{flex-direction:column;align-items:flex-start;gap:2px;font-size:13px}
+ .readingStudy .byline span{padding:0;border:0;color:#d4ceff}
+ .readingStudy .studyHero h1{font-size:clamp(30px,9.5vw,46px);margin:26px 0 16px;line-height:1.07}
+ .readingStudy .studyHero p{font-size:14.5px;line-height:1.46}
+ .readingStudy .studyHero .takeaway{margin:9px 0 17px}
+ .readingStudy .studyActions>*{width:100%;justify-content:center}
+ .readingStudy .scopeNote{font-size:12.5px;line-height:1.4;margin-top:10px}
+ .readingStudy .testRecord li{grid-template-columns:26px 1fr;gap:9px}
+ .readingStudy .testRecord li>span{font-size:15px}
+ .readingStudy .testRecord h3{font-size:17px}
+ .readingStudy .tryStory{padding:24px 19px}
+ .readingStudy .studyTop>a:last-child{font-size:12px}
+ .readingStudy .studyTop .brand{font-size:16px}
+ .readingStudy .studyTop .brand img{width:25px}
+}
+@media(max-width:360px){
+ .readingStudy .studyTop{gap:3px}
+ .readingStudy .studyTop>a:last-child svg{display:none}
+ .readingStudy .studyHero{padding:18px 14px}
+ .readingStudy .studyHero p{font-size:13.5px}
+ .readingStudy .studyHero h1{margin-block:18px 13px}
+ .readingStudy .scopeNote{margin-top:8px;font-size:12px}
+}
+/* A pending thank-you is part of this recommendation, never a new overlay. */
+.hosting .deskFeature .pendingTip{display:flex;align-items:center;gap:7px;width:100%;margin:8px 0 11px;padding:8px 10px;min-height:36px;background:#fff0ce;color:#573c0d;border:1px solid #ebd5a6;border-radius:8px;font-size:13px;text-align:left}
+.hosting .pendingTip:hover{background:#ffe7ae}
+.hosting .pendingTip span:last-child{margin-left:auto;display:flex;align-items:center;gap:4px;font-weight:650}
+.hosting .pendingTip b{font-weight:700;margin-right:6px}
+.hosting .deskFeature:has(.pendingTip) .replyPreview{margin-block:10px}
+.hosting .replyActions #nextDecision{color:#4c3397}
+.hosting .answered .replyActions #nextDecision{color:#fff}
+@media(max-width:560px){
+ .hosting .deskFeature .pendingTip{padding:7px;font-size:12.5px;gap:5px}
+ .hosting .replyActions #nextDecision{font-size:12.5px;padding-inline:5px}
+ .hosting .replyActions #nextDecision svg{display:none}
+ .simulator .channelStamp .simPill{font-size:9px}
+}
+@media(max-width:350px){
+ .hosting .pendingTip>svg{display:none}
+ .hosting .replyActions #nextDecision{font-size:11px}
+ .hosting .deskFeature .pendingTip{font-size:12px}
+ .simulator .channelStamp .simPill{font-size:8px}
+ .simulator .movie .viewport .gameTitle{display:none}
+}

@@ -1,0 +1,64 @@
+/* The waiting and open cards share their geometry. Only the viewer sees
+   a waiting group. The chat log retains each release on both sides. */
+.srParty{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#storyHook{min-width:0}
+#storyHook p{display:flex;align-items:center;gap:5px 14px;flex-wrap:wrap}
+.partyWatch{display:inline-flex;align-items:center;gap:6px;min-height:29px;padding:5px 11px;font:inherit;font-size:13px;font-weight:670;line-height:1.28;background:#ffda8a;color:#241a07;border-radius:7px;white-space:nowrap}
+.partyWatch:hover{background:#ffebbe}
+.partyWatch:focus-visible,.partyHead:focus-visible{outline:3px solid white;outline-offset:-3px}
+.partyCard{--party-ink:#06362c;--party-accent:#8bf1c9;--party-bg:#102b28;--party-edge:#428572;
+  background:var(--party-bg);border:1px solid var(--party-edge);border-radius:11px;margin:6px 0;isolation:isolate;position:relative}
+.partyCard.queued{--party-ink:#382305;--party-accent:#ffda8d;--party-bg:#30271b;--party-edge:#ac7a37}
+.partyCard.celebrating{border-color:#7cecc5;box-shadow:0 0 0 2px #7cecc513,0 4px 18px #0b191b88}
+.partyHead{display:flex;position:sticky;top:0;z-index:2;align-items:center;gap:8px;width:100%;text-align:left;border-radius:9px 9px 0 0;color:var(--party-ink);padding:8px 10px;background:var(--party-accent);line-height:1.22}
+button.partyHead:hover{background:#b8ffdf}
+.partyHead b,.partyHead small{display:block}
+#streamFeed .partyHead :is(small,time){color:var(--party-ink);opacity:1}
+.partyHead b{font-size:16px;letter-spacing:-.035em;font-weight:760}
+.partyHead small{font-size:12px;font-weight:550;margin-top:1px}
+.partyHead time{font-size:12px;font-weight:670;font-variant-numeric:tabular-nums;margin-left:auto}
+.partyHead>svg:last-child{margin-left:-5px}
+.partyHead>svg{flex-shrink:0}
+.queued .partyHead>svg{margin-inline:3px}
+.partySpray{position:relative;flex:1;max-width:104px;min-width:0;height:32px;pointer-events:none;transform:scale(var(--spread,1))}
+.partySpray i{position:absolute;left:var(--x);top:var(--y);width:3px;height:6px;background:#237361;transform:rotate(calc(var(--r) + var(--turn,0deg)));border-radius:1px}
+.partySpray i:nth-child(3n){background:#6743bf}
+.partySpray i:nth-child(3n+1){background:#d57814}
+.partySpray i:nth-child(2n){border-radius:50%;height:4px;width:4px}
+.simulator .streamGrid #streamFeed .partyRow{color:#fbfffe;font-size:13px;line-height:1.38;padding:7px 9px 7px 38px;margin:0;min-height:35px;background:transparent;border-radius:0}
+.simulator #streamFeed .partyRow .portrait{width:22px;height:22px;left:8px;top:6px}
+.simulator #streamFeed .partyRow .personName{font-size:12.5px;margin-right:5px}
+.partyRow+.partyRow{border-top:1px solid #d3fff51a}
+.simulator .streamGrid #streamFeed .partyRow.myRow{background:#ffffff0f;box-shadow:inset 3px 0 var(--party-accent)}
+.simulator .streamGrid #streamFeed .partyRow:last-child{border-radius:0 0 9px 9px}
+.simulator #streamFeed .partyRow.linked .chatBody{color:#fff}
+.partyCard.queued .chatBody{float:right;display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;color:#ffe0a5;font-size:12px;vertical-align:middle}
+.partyCard.queued .chatBody svg{flex-shrink:0}
+.simulator .streamRoom #streamFeed:has(.celebrating,.queued){mask-image:none}
+.simulator .streamRoom .feedHolder:has(.celebrating,.queued){min-height:clamp(210px,var(--party-height,230px),320px)}
+.partyDetail h2{display:flex;gap:9px;align-items:center;color:#9df1d2;font-size:22px;letter-spacing:-.035em}
+.partyDetail blockquote{background:#153730;border-left:3px solid #7dedc3;color:#effffa;padding:12px 14px;margin:0 0 13px;line-height:1.5;font-weight:590;border-radius:0 8px 8px 0}
+.partyDetail small{display:block;color:#91e6c4;margin-top:3px;font-size:12px}
+.partyDetail ol{padding:0;list-style:none;margin:0}
+.partyDetail li{padding:10px 3px;line-height:1.5;overflow-wrap:anywhere;font-size:14px}
+.partyDetail li+li{border-top:1px solid #393c4a}
+.partyDetail li div{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#d6caff;margin-bottom:1px}
+.partyDetail li time{font-size:12px;color:#cdd0d7;font-variant-numeric:tabular-nums}
+@media(max-width:1180px){
+ #storyHook p{gap:4px 9px}
+ .partyWatch{font-size:12.5px;padding:4px 9px;min-height:27px}
+ .partyHead{padding:7px 9px}
+}
+@media(max-width:820px){
+ .simulator:not(.hosting) .streamRoom .feedHolder:has(.celebrating,.queued){height:228px}
+ .simulator .streamGrid #streamFeed .partyRow{padding-block:6px}
+ .partyHead b{font-size:15px}
+ #storyHook p{font-size:13px}
+}
+@media(max-width:385px){
+ .partySpray{display:none}
+ #storyHook h1{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){
+ .partySpray{transform:none}.partySpray i{transform:rotate(var(--r))}
+}

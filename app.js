@@ -49,12 +49,21 @@ function clock(time){
 }
 function page() {
   const p=location.hash.slice(1);
-  return ['tour','moderation','memory','community','editorial','case-study'].includes(p)?p:'live';
+  // Previously shared #tour and #live links now open the interactive stream.
+  // Keep the original workspaces accessible at explicit archive links.
+  if(p==='original-tour')return 'tour';
+  if(p==='companion')return 'live';
+  if(['live','tour','stream','streamer','crown'].includes(p))return 'stream';
+  return ['moderation','memory','community','editorial'].includes(p)?p:'case-study';
 }
 function frame(){
+  Stream.unmount();
   endPlayback();
   const p=page();
+  document.body.classList.toggle('simulator',p==='stream');
+  document.body.classList.toggle('readingStudy',p==='case-study');
   document.body.classList.toggle('watching',p==='tour');
+  if(p==='stream'){Stream.mount();return}
   if(p==='tour'){
     stopSound();
     document.title='Anti-spoiler chat · 60-second demo | Locked & Dialed';
@@ -63,6 +72,11 @@ function frame(){
     mountPlayer(true);return;
   }
   shell(p);
+  if(p==='case-study'){
+    document.title='Michael Fazio · Locked & Dialed | AI product case study';
+    $('foot').innerHTML='<div class="wrap foot"><span>Michael Fazio · Product design &amp; AI evaluation</span><a href="#stream">Open the simulation</a></div>';
+    $('top').innerHTML=`<div class="wrap studyTop"><a class="brand" href="#stream"><img src="assets/mark.svg" width="30" alt="">Locked <span>&amp;</span> Dialed</a><a href="#stream">${icon('play',14)} Interactive demo</a></div>`;
+  }
   $('main').className='wrap '+p;
   $('main').innerHTML=({live, memory:continuity, moderation:policies, community, editorial, 'case-study':study})[p]();
   if(p==='live'){chat();syncMedia();wireLive()}else stopSound();
@@ -137,7 +151,7 @@ function memory(){
     <section class="panel padded"><h2>${icon('reset',19)} Discovery history</h2><p class="muted">${saved?'Saved on this browser':'Session only'} · Newest first</p>
       <div class="history">${r.log.map(e=>`<div><h3>${e.known?'Confirmed':'Corrected'} · ${r.known.includes(e.id)?facts.find(f=>f.id===e.id)?.name:'Protected discovery'}</h3><p>${safe(e.source)} · ${e.known?'Now known':'Protected again'}</p></div>`).join('')}
         <div><h3>${r.known.includes('falls')?'Reached Moonrise Falls':'Starting checkpoint'}</h3><p>First stream</p></div></div>
-      <a class="quiet" href="#live">Back to stream ${icon('arrow',16)}</a>
+      <a class="quiet" href="#companion">Back to stream ${icon('arrow',16)}</a>
     </section></div>`;
 }
 
@@ -151,7 +165,7 @@ function moderation(){
     <p>${!r.backseat?'Backseating review is off. Turn it on to compare the cutoffs.':r.help?'Movement tips at the falls are welcome. Other advice uses the selected cutoff.':'Review advice that scores '+sensitivity[r.level]+' or higher on a scale of 0 to 100. A stricter setting catches subtler hints.'}</p>
     <div class="setting"><div><h3>Movement help at the falls</h3><p>Only for this crossing. End help to restore your usual rules.</p></div><button role="switch" aria-label="Movement help at the falls" aria-checked="${r.help}" data-do="help"><i></i></button></div>
     <div class="setting"><div><h3>Spoiler protection</h3><p>Movement help never changes your spoiler setting.</p></div>${toggle('spoilers','Spoiler protection')}</div>
-    <a class="quiet" href="#live">Back to stream ${icon('arrow',16)}</a></section>
+    <a class="quiet" href="#companion">Back to stream ${icon('arrow',16)}</a></section>
     <section class="panel padded"><h2>${icon('shield',20)} Decision preview</h2>
     <p class="muted">Illustrative scores from fixed rules. Select a message to try it in chat.</p>
     ${samples.map(([s,i])=>{
@@ -164,44 +178,62 @@ function moderation(){
 }
 
 function study(){
-  return `<article><div class="studyHero"><div class="eyebrow">Michael Fazio &nbsp; / &nbsp; AI evaluation case study</div>
-    <h1>When does a spoiler stop being a spoiler?</h1>
-    <p>I wanted to read chat on a first playthrough without someone giving away the next discovery. The same sentence can spoil a game one minute and be harmless the next. I designed Locked &amp; Dialed to track what the streamer has actually seen.</p>
-    <div class="studyActions"><a class="primary" href="#live">Try the simulator ${icon('arrow',18)}</a>
-    <button type="button" class="quiet" data-do="models">Compare local models ↓</button></div></div>
-    <div class="stats"><div><strong>181</strong>planned messages</div><div><strong>3</strong>Twitch rehearsals</div><div><strong>9 / 9</strong>matched score pairs</div><div><strong>0</strong>actions on viewers</div></div>
-    <div class="copy"><h2>One message, two decisions</h2>
-    <p>The demo checks each detail in a message against discoveries the streamer has confirmed on this run. When the player catches up, the same line becomes visible. A hint request only opens the door to the kind of help the player asked for. The original chat stays intact.</p>
-    <a class="textlink" href="#tour">Watch the 60-second demo ${icon('play',16)}</a>
-    <h2>What I tested on Twitch</h2><p>I set the product requirements, defined what counted as a pass, directed AI-assisted development with Claude and ChatGPT, and reviewed the results. I tested the moderation component on my own Twitch channel in observation mode. The system logged decisions without moderating viewers.</p>
-    <h2>The first run failed quietly</h2>
-    <p>Of 100 planned messages, 79 reached the model. It marked every one safe, including intentional violations. A dashboard reporting zero flags could have looked like success. The test messages told a different story.</p>
-    <p>We traced the problem to the order of the model’s output. We changed the format so it identified the category and topic before giving a verdict. In a 57-message retest, the model started distinguishing between messages again.</p>
-    <h2>A setting was changing the evidence</h2>
-    <p>Adjusting sensitivity also changed the model’s assessment. That made it hard to tell whether a decision changed because of the message or the moderator’s preference.</p>
-    <p>We separated the two steps. First, score the message. Then apply the streamer’s cutoff. In the final 24-message rehearsal, all nine pairs of model requests and scores matched across settings. This tested consistency. It did not measure overall accuracy.</p>
-    <a class="textlink" href="#moderation">Try changing the cutoff ${icon('arrow',16)}</a>
+  return `<article>
+    <div class="studyHero">
+      <div class="byline"><b>Michael Fazio</b> <span>Product design &amp; AI evaluation</span></div>
+      <h1>79 messages.<br><em>All marked “safe.”</em></h1>
+      <p>I designed Locked &amp; Dialed to help streamers decide what needs their attention. In my first Twitch rehearsal, the model cleared every message it received, including violations I’d deliberately put there.</p>
+      <p class="takeaway">I kept enforcement in human hands and tested whether moderator settings distorted the model’s scores.</p>
+      <div class="studyActions">
+        <a class="primary" href="#stream">${icon('play',17)} Try the simulation</a>
+        <button type="button" class="quiet" data-do="tests">See my test results ↓</button>
+      </div>
+      <div class="scopeNote">Scripted stream · Local rules · No live AI</div>
+    </div>
+    <section class="rehearsals" aria-labelledby="tests">
+      <div class="projectRole">
+        <div class="eyebrow">Twitch prototype · August 2026</div>
+        <h2 id="tests" tabindex="-1">How I tested it</h2>
+        <p>I wrote the requirements and pass criteria, directed development with Claude and ChatGPT, and reviewed three controlled rehearsals on my Twitch channel.</p>
+        <p><b>181 planned messages.</b> We logged the model’s decisions in observation mode. No viewer was moderated.</p>
+        <button class="compareLink" data-do="models">Compare the two local models ↓</button>
+      </div>
+      <ol class="testRecord">
+        <li><span>01</span><div><h3>Zero flags hid a failure</h3>
+          <p>Of 100 planned messages, 79 reached the model. It cleared all 79. I checked those verdicts against the violations I had planted. The model had missed them.</p></div></li>
+        <li><span>02</span><div><h3>Classifying the message first helped</h3>
+          <p>We made the model identify the category and topic before giving a verdict. The 57-message retest produced both safe and flagged results. But changing moderator sensitivity also changed the model’s assessment.</p></div></li>
+        <li><span>03</span><div><h3>We separated scoring from policy</h3>
+          <p>The moderator’s cutoff now applied after scoring. In the final 24-message rehearsal, the model requests and scores matched across settings for <b>all 9 pairs</b>. This checked consistency. We measured accuracy separately.</p></div></li>
+      </ol>
+    </section>
+    <section class="tryStory">
+      <div><div class="eyebrow">Interactive simulation</div><h2>Who needs Rayux’s attention?</h2>
+        <p>Try a spoiler on his first playthrough. Then weigh a $25 tip, two audio reports and 142 new viewers. Change Rayux’s priorities to see the tradeoff.</p>
+        <a href="#stream" class="primary">Enter the stream ${icon('arrow',16)}</a>
+      </div>
+    </section>
+    <div class="copy">
     <section class="modelStudy" aria-labelledby="models">
       <div class="eyebrow">Local model evaluation · July 2026</div>
       <h2 id="models" tabindex="-1">Was a larger model worth the wait?</h2>
-      <p>I ran two Qwen3 models in Ollama on a Mac Studio with an M2 Max and 64 GB of memory. Each model saw the same 98 messages in three runs after warm-up. I reserved 66 messages for evaluation and kept them out of tuning.</p>
+      <p>I ran two Qwen3 models in Ollama on a 64 GB M2 Max. I ran each model three times over the same 98 messages after warm-up, with 66 reserved for evaluation.</p>
       <table aria-label="Moderation verdicts and response times">
         <thead><tr><th scope="col">Measure</th><th scope="col">4B</th><th scope="col">8B</th></tr></thead>
         <tbody>
         <tr><th scope="row">Accuracy · 66 reserved cases</th><td>57.6%</td><td>57.6%</td></tr>
-        <tr><th scope="row">Accuracy · all 98 cases</th><td>56.1%</td><td>57.1%</td></tr>
         <tr><th scope="row">Median response · warmed up</th><td>1.41 s</td><td>2.24 s</td></tr>
         </tbody>
       </table>
-      <p>The larger model took 59% longer and missed the same two severe cases on every run. I kept the smaller model for testing and left enforcement to a person. These figures measure the model alone, before any separate moderation rules.</p>
+      <p>The larger model took 59% longer. Both models missed the same two severe cases on every run. I kept the smaller model for testing and left enforcement to a person. These figures measure the model alone, before any separate moderation rules.</p>
       <h3>Why was a small model using 42.55 GB?</h3>
-      <p>The default setting reserved room for 262,144 tokens. I tested five context sizes. At 4,096 tokens, the 4B model used 3.17 GB, a 92.6% reduction. All 196 verdicts matched the default across two runs, including the mistakes.</p>
-      <p>At 1,024 tokens, every test prompt was cut short. I recommended 4,096 to leave room for longer messages.</p>
+      <p>The default setting reserved room for 262,144 tokens. I tested five context sizes. At 4,096 tokens, the 4B model used 3.17 GB, a 92.6% reduction. All 196 verdicts matched the default, including the mistakes.</p>
     </section>
-    <h2>What you can try here</h2>
-    <p>Confirm a discovery and watch the original chat line appear. Undo it, or switch playthroughs to see the same line protected again. Then check Luna’s invitation from last stream or replay the bridge win alongside the chat that prompted a clip request.</p>
-    <p>This browser demo uses a fictional game, scripted chat and local rules. Recall, voice transcripts, audience data and editing suggestions illustrate the product design. They were outside the scope of those moderation tests. The July model comparison and August 2026 Twitch tests were separate experiments. No live model runs here. Performance with outside streamers remains untested.</p>
-    <div class="actions"><a class="primary" href="#live">Open Live Companion ${icon('arrow',17)}</a><a href="${repo}" class="quiet" target="_blank" rel="noopener">${icon('git',17)} Demo source</a></div></div></article>`;
+    <h2>What the demo can show</h2>
+    <p>The simulation uses a fictional game, scripted discoveries and local English phrase rules. You can try your own messages. The rules can miss clues or hold harmless comments. No live AI, Twitch channel, microphone or payment service is connected.</p>
+    <p>The prototype rehearsals tested moderation only. Community memory, alert timing and raid priorities illustrate the product design. Performance on other channels and paid demand are still open questions.</p>
+    <div class="studyExplore"><a href="#crown">Try the crown comparison ${icon('arrow',15)}</a><a href="#moderation">Try changing the cutoff ${icon('arrow',15)}</a></div>
+    <div class="actions"><a class="primary" href="#streamer">Open producer view ${icon('arrow',17)}</a><a href="${repo}" class="quiet" target="_blank" rel="noopener">${icon('git',17)} Source on GitHub</a></div></div></article>`;
 }
 function modal(title,body){
   $('dialog').innerHTML=`<div class="row"><h2 id="modalTitle">${title}</h2>${tool('close','Close','close')}</div>${body}`;
@@ -216,7 +248,7 @@ function sample(i){
 }
 function goTest(m){
   if(page()!=='live') {
-    filter='all'; mode='discovery';focusNotice='';location.hash='live';
+    filter='all'; mode='discovery';focusNotice='';location.hash='companion';
     const r=run();
     r.index=messageIndex(m);
     persist();
@@ -259,7 +291,7 @@ function action(code){
     case 'examples':modal('Test a message',`<p>Choose a line to check against this playthrough.</p>${[4,0,1,2,3].map(i=>`<button data-do="sample:${i}" class="option">${sample(i)[0]} · ${chatCopy(sample(i)[1])} ${icon('arrow',16)}</button>`).join('')}`);break;
     case 'check':goTest(({falls:createRun().messages[2],passage:sample(4),crown:sample(0),queen:sample(1)})[arg]);break;
     case 'checkSample':case 'sample':$('dialog').close();goTest(sample(n));break;
-    case 'models':$('models').focus({preventScroll:true});$('models').scrollIntoView({block:'start'});break;
+    case 'tests':case 'models':$(code).focus({preventScroll:true});$(code).scrollIntoView({block:'start'});break;
     case 'info':modal('About this demo',`<p>Emberfall, its viewers and its stream are fictional. Anti-spoiler chat hides recognized spoilers in your simulated view. The original Twitch chat would stay unchanged.</p><p>Choose a sample with the + button. Simulate a discovery to check the same message again. Simple phrase rules can miss context. Nothing goes to Twitch or an AI service.</p><p>Memories, notes, clip choices and settings stay in this browser when storage is available. Test messages disappear on reload. Voice examples use sample transcripts. No microphone is active.</p><a class="quiet" href="#case-study">Read about the real tests ${icon('arrow',16)}</a>`);break;
     case 'reset':modal('Reset the demo?',`<p>Restore both playthroughs to the waterfall and clear your demo memories, notes, clip choices and settings.</p><div class="actions"><button data-do="confirm" class="primary">Reset both playthroughs</button><button class="secondary" data-do="close">Cancel</button></div>`);break;
     case 'confirm':$('dialog').close();state=initial();resetView();draft='';seconds=4962;filter='all';stopSound();persist();frame();announce('Demo reset');break;
@@ -271,6 +303,9 @@ function action(code){
   }
 }
 document.addEventListener('click',event=>{
+  if(event.target.closest('.skip')){
+    event.preventDefault();$('main').focus();return;
+  }
   const button=event.target.closest('[data-do]');
   if(!button)return;
   const code=button.dataset.do,keyboard=event.detail===0;
@@ -283,7 +318,12 @@ document.addEventListener('submit',e=>{
   if(e.target.id!=='tester')return;
   e.preventDefault();
   if(!draft.trim()){ $('draft').focus();return; }
-  const message=draft.trim();draft='';insert(['you',message,'user']);
+  const message=draft.trim();draft='';$('draft').value='';
+  if(Companion.screen(message)){
+    announce('Blocked before chat. Leave out profanity, personal attacks and threats.');
+    $('draft').focus();return;
+  }
+  insert(['you',message,'user']);
 });
 $('dialog').addEventListener('click',e=>{if(e.target===$('dialog') && !e.target.contains(document.elementFromPoint(e.clientX,e.clientY)?.parentNode)) {
   const b=e.target.getBoundingClientRect();

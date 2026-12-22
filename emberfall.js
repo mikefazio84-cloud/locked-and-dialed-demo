@@ -165,6 +165,10 @@ const Emberfall=(()=>{
     }
 
 
+    if(scene==='vault'){
+      vault({t,rect,disc,star,actor,glow,diamond,rand,frac,gradient,smooth,line});
+      return;
+    }
     if(bridge){
       // Three pulses cross the bridge. The last one passes under the player at 00:17:56.
       const phase=t-1061,win=phase>=16;
@@ -206,9 +210,11 @@ const Emberfall=(()=>{
       glow(257,156,43,'#fc993577');actor(211,floor,0,false);
     }else{
       const advance=smooth((t-8)/7),enter=smooth((t-16)/5.5);
-      let x=84+advance*98+enter*136;
+      const interactive=scene==='runFalls';
+      let x=84+advance*98+enter*136+(interactive?57*(1-advance):0);
       if(t<0)x=45+smooth((t+43)/39)*39;
-      if(t>3)actor(-20+smooth((t-3)/4)*74+advance*92+enter*135,floor,1,(t<7||t>8&&t<15||t>16&&t<21.5));
+      if(interactive)actor(103+advance*43+enter*135,floor,1,t>8&&t<15||t>16&&t<21.5);
+      else if(t>3)actor(-20+smooth((t-3)/4)*74+advance*92+enter*135,floor,1,(t<7||t>8&&t<15||t>16&&t<21.5));
       const leap=t>=12.5&&t<14.5?abs(sin(pi*(t-12.5)))*23:0;
       actor(x,floor-leap,0,(t>8&&t<15)||(t>16&&t<21.5)||t<0,leap);
       if(t>21)for(let i=0;i<7;i++)star(303+rand(i)*40,120+frac(rand(i)+t*.3)*28,1,'#fff0a4');

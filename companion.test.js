@@ -19,7 +19,7 @@ function fixture(storage={}){
   });
   const run=script=>vm.runInContext(script,env);
   const src=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
-  for(const [,script] of src('index.html').matchAll(/<script src="([^"?]+)/g))run(src(script));
+  for(const [,script] of src('previous.html').matchAll(/<script src="([^"?]+)/g))run(src(script));
   function act(code){run('action('+JSON.stringify(code)+')')}
   function nav(page){env.location.hash='#'+page;run('frame()')}
   function save(kind,value){

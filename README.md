@@ -1,25 +1,14 @@
 # Locked & Dialed
 
-[Michael Fazio’s case study](https://mikefazio84-cloud.github.io/locked-and-dialed-demo/) · [Try the simulation](https://mikefazio84-cloud.github.io/locked-and-dialed-demo/#stream) · [Open the producer view](https://mikefazio84-cloud.github.io/locked-and-dialed-demo/#streamer)
+[Experience L&D](https://mikefazio84-cloud.github.io/locked-and-dialed-demo/) · [The idea](https://mikefazio84-cloud.github.io/locked-and-dialed-demo/#project) · [How I built it](https://mikefazio84-cloud.github.io/locked-and-dialed-demo/#tests)
 
-[![79 messages. All marked safe. How a Twitch test exposed an AI moderation failure.](assets/portfolio.jpg)](https://mikefazio84-cloud.github.io/locked-and-dialed-demo/)
+[![Locked & Dialed by Michael Fazio. Eight hours live. One spot left.](assets/stream-assistant.jpg)](https://mikefazio84-cloud.github.io/locked-and-dialed-demo/)
 
-I wanted to play a game for the first time and still talk to everyone watching. A message that ruins a discovery now could be the start of a great conversation a minute later. How should a moderation tool tell the difference?
+I started with a spoiler. By the time a streamer could ban someone, he’d already read it. I wanted a moderator that understood how far the player had gotten. Then I wondered if the same context could help a professional streamer know when to give a viewer their attention.
 
-I tested a moderation prototype on my own Twitch channel. The model called every message it received in the first rehearsal safe, including deliberate violations. [See what I changed and how I tested it](https://mikefazio84-cloud.github.io/locked-and-dialed-demo/#case-study).
+**Try the demo.** A crowd arrives just as you’re choosing a teammate. Open the private alert, check the original quote and decide when to respond. Under **Other stream moments**, try the spoiler and audio examples.
 
-## Take the interactive walkthrough
-
-The browser demo is a separate simulation. Rayux is playing Emberfall for the first time. Only you can see what happens next.
-
-1. [Open the stream](https://mikefazio84-cloud.github.io/locked-and-dialed-demo/#stream) and choose **Send spoiler**. The waterfall message stays out of Rayux’s chat.
-2. Choose **Watch the reveal**. At 00:34 Rayux finds the passage and the held messages appear together.
-3. Choose **Replay Pete’s $25 tip**. Pete tips at 00:18 during a jump. Rayux’s alert waits until he lands at 00:24. **Compare rules** shows how a moderator can change that decision.
-4. Choose **See Rayux’s view**, then **Next decision**. A raid brings 142 people into the stream. Open **Producer rules** and select **Welcome raids first** to see the welcome move ahead of the audio check.
-
-To experiment with your own chat, [start a fresh run](https://mikefazio84-cloud.github.io/locked-and-dialed-demo/demo.html). Type “You can go in that waterfall” before 00:34 and again after the discovery. The same words get a different decision.
-
-[Try a subtler case](https://mikefazio84-cloud.github.io/locked-and-dialed-demo/#crown). Rayux has heard the name of the lost crown. Can you mention it without giving away where it is?
+I tested the moderation prototype on my own channel. I never finished the private assistant. This walkthrough uses fictional chat and scripted examples. It has no live AI, Twitch connection or real moderation powers.
 
 ## How I evaluated the Twitch prototype
 
@@ -41,14 +30,10 @@ In a separate five-setting test, reducing the 4B context window from 262,144 to 
 
 ## How the public demo works
 
-The scenes, streamers and chat are fictional. The simulation uses local English phrase rules that can miss paraphrases or flag harmless comments. It has no live AI model, Twitch connection, camera or microphone access. No payments or real moderation actions take place.
-
-- [Story](story.js) and [playthrough memory](mind.js) track what Rayux has heard or discovered at each point in the replay.
-- [Chat safety](safety.js), [spoiler decisions](engine.js) and [the reveal](party.js) determine which messages reach the streamer and when.
-- [Alert timing](direction.js), [producer rules](producer.js) and [the dashboard](dashboard.js) turn tips, chat reports and raids into prompts Rayux can act on.
-- [The interactive stream](stream.js) connects these decisions to the viewer and producer screens. The scene uses generated artwork and canvas effects. Inter is distributed under the [SIL Open Font License](assets/Inter-OFL.txt).
-
-The [earlier walkthrough](https://mikefazio84-cloud.github.io/locked-and-dialed-demo/#original-tour) and [companion workspaces](https://mikefazio84-cloud.github.io/locked-and-dialed-demo/#companion) are also available.
+- [The walkthrough](guide.js) links the three moments to the [stream layout](hud.css), [session](session.js) and [artwork](cinema.js).
+- [Story](story.js) and [message release](party.js) apply local rules that can miss paraphrases. The [audio check](producer.js) uses sample reports from fictional viewers.
+- The [previous simulator](previous.html#stream) and [producer dashboard](previous.html#streamer) remain available. The companion tests exercise that edition.
+- The simulation uses generated artwork. Inter is distributed under the [SIL Open Font License](assets/Inter-OFL.txt).
 
 ## Run locally
 

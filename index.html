@@ -1,60 +1,103 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0e0e12">
-<title>Michael Fazio · Locked &amp; Dialed | AI product case study</title>
-<meta name="description" content="How Michael Fazio caught a moderation failure in a Twitch rehearsal, separated model scoring from policy and designed an interactive stream simulation.">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#090c10">
+<title>Locked &amp; Dialed · Michael Fazio</title>
+<meta name="description" content="A private AI assistant concept for professional streamers. Try the fictional stream and see how Michael Fazio tested the moderation prototype.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="79 messages. All marked “safe.” | Michael Fazio">
-<meta property="og:description" content="An AI product case study in measuring moderation failures. Explore the Twitch test results and try the separate Locked &amp; Dialed simulation.">
+<meta property="og:title" content="Locked &amp; Dialed | An AI assistant concept for pro streamers">
+<meta property="og:description" content="Eight hours live. One spot left. See what a streamer might miss in a busy chat, then explore Michael Fazio’s moderation tests.">
 <meta property="og:url" content="https://mikefazio84-cloud.github.io/locked-and-dialed-demo/">
-<meta property="og:image" content="https://mikefazio84-cloud.github.io/locked-and-dialed-demo/assets/portfolio.jpg">
+<meta property="og:image" content="https://mikefazio84-cloud.github.io/locked-and-dialed-demo/assets/stream-assistant.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Locked &amp; Dialed by Michael Fazio. 79 messages. All marked safe. How a Twitch test exposed an AI moderation failure.">
+<meta property="og:image:alt" content="Locked &amp; Dialed by Michael Fazio. Eight hours live. One spot left. Interactive concept for pro streamers.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://mikefazio84-cloud.github.io/locked-and-dialed-demo/assets/portfolio.jpg">
-<link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=5">
-<link rel="stylesheet" href="tour.css?v=4">
-<link rel="preload" href="assets/facesRay.png" as="image">
-<script src="safety.js?v=portfolio2" defer></script>
-<script src="dialogue.js?v=portfolio2" defer></script>
-<script src="engine.js?v=portfolio2" defer></script>
-<script src="ui.js?v=portfolio2" defer></script>
-<script src="session.js?v=portfolio2" defer></script>
-<script src="workspaces.js?v=portfolio2" defer></script>
-<script src="emberfall.js?v=portfolio2" defer></script>
-<script src="broadcast.js?v=portfolio2" defer></script>
-<link rel="stylesheet" href="stream.css?v=2">
-<link rel="stylesheet" href="dashboard.css?v=producer1">
-<link rel="stylesheet" href="viewer.css?v=2">
-<link rel="stylesheet" href="mind.css">
-<link rel="stylesheet" href="studio.css">
-<link rel="stylesheet" href="party.css?v=flow1">
-<link rel="stylesheet" href="flow.css?v=crown1">
-<link rel="stylesheet" href="producer.css?v=1">
-<link rel="stylesheet" href="decisions.css?v=1">
-<link rel="stylesheet" href="portfolio.css?v=1">
+<meta name="twitter:image" content="https://mikefazio84-cloud.github.io/locked-and-dialed-demo/assets/stream-assistant.jpg">
+<link rel="stylesheet" href="hud.css">
 <link rel="preload" href="assets/emberA.png" as="image">
-<script src="direction.js?v=portfolio2" defer></script>
-<script src="story.js?v=portfolio2" defer></script>
-<script src="mind.js?v=portfolio2" defer></script>
-<script src="stream-art.js?v=portfolio2" defer></script>
-<script src="cinema.js?v=portfolio2" defer></script>
-<script src="producer.js?v=portfolio2" defer></script>
-<script src="dashboard.js?v=portfolio2" defer></script>
-<script src="party.js?v=portfolio2" defer></script>
-<script src="stream.js?v=portfolio2" defer></script>
-<script src="app.js?v=portfolio2" defer></script>
+<script src="safety.js" defer></script>
+<script src="dialogue.js" defer></script>
+<script src="engine.js" defer></script>
+<script src="session.js" defer></script>
+<script src="direction.js" defer></script>
+<script src="story.js" defer></script>
+<script src="producer.js" defer></script>
+<script src="party.js" defer></script>
+<script src="cinema.js" defer></script>
+<script src="guide.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header id="top"></header>
-<main id="main" tabindex="-1"><noscript>Enable JavaScript to try this interactive stream companion. <a href="https://github.com/mikefazio84-cloud/locked-and-dialed-demo">Read the case study on GitHub</a>.</noscript></main>
-<footer id="foot"></footer>
-<dialog id="dialog" aria-labelledby="modalTitle"></dialog>
-<div role="status" id="notice"></div>
+<header><div class="wrap bar"><a class="word" href="#desk">Locked <i>&amp;</i> Dialed</a>
+<nav aria-label="Portfolio"><a href="#desk">Experience L&amp;D</a><a href="#project">The Idea</a><a href="#tests">How I Built It</a></nav>
+<span class="author">Michael Fazio</span></div></header>
+<main class="wrap">
+<section id="desk">
+<div class="welcome">
+<div class="status"><div class="eyebrow">AI assistant for pro streamers &nbsp; / &nbsp; Demo</div><span>Unfinished prototype · No live AI</span></div>
+<h1>Eight hours live. One spot left.</h1>
+<p id="setup"></p></div>
+<div class="console">
+<div class="scene">
+<div class="feed"><canvas id="game" width="1440" height="810" role="img" aria-label="Fictional gameplay"></canvas>
+<div class="program"><span>Simulation</span><time id="clock"></time></div>
+<div class="lower"><div class="camera"><canvas id="face" width="240" height="240" aria-hidden="true"></canvas></div>
+<div class="voice"><span>Rayux &nbsp; / &nbsp; You</span><strong id="spoken"></strong></div></div>
+</div>
+<aside><div class="chathead">Stream chat <span>Public</span></div><div id="arrival" hidden></div><ol id="chat"></ol></aside>
+<section class="private" aria-label="Private assistant">
+<div id="brief" aria-live="polite" aria-atomic="true"><div class="hud-label"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2M8 10v2"/></svg><span id="source">L&amp;D · Only you</span></div><h2 id="headline"></h2><p id="detail"></p><details id="history" hidden><summary>View quote · 01:08:14</summary><blockquote id="promise"></blockquote></details></div>
+<div class="controls"><button class="cta" id="act"></button><button class="secondary" id="alt" hidden></button></div>
+</section></div>
+<div class="transport"><button class="text" id="back">Back</button><div class="progress"><span id="step"></span><span id="bars" aria-hidden="true"></span></div><button class="text" id="reset">Restart</button></div></div>
+<div class="more"><details id="examples"><summary>Other stream moments</summary>
+<div id="examplesList"><button data-story="luna">A returning viewer</button><button data-story="spoiler">A spoiler in chat</button><button data-story="audio">142 new viewers</button></div></details>
+<a class="text" href="#project">Why I built L&amp;D</a></div>
+</section>
+<section id="project" hidden>
+<div class="hero">
+<div class="lead">
+<div class="eyebrow">The idea &nbsp; / &nbsp; Michael Fazio</div>
+<h1>It started with<br>a spoiler.</h1>
+<p>I watched a streamer play a game for the first time. By the time he could ban someone for a spoiler, he’d already read it.</p>
+<p>I wanted a moderator that knew how far he’d gotten. The same message could ruin a surprise one minute and be fine the next.</p>
+<button class="cta" data-story="spoiler">Try the spoiler simulation</button>
+</div>
+<canvas id="origin" class="origin" width="1080" height="720" role="img" aria-label="Two players at the falls"></canvas>
+</div>
+<div class="split">
+<article><div class="eyebrow">The question that changed L&amp;D</div>
+<h2>If it knows when to hold a message, could it know when to speak up?</h2>
+</article>
+<article>
+<p>When you stream for a living, you’re putting on a show and keeping up with the people who come back. I wanted a second set of eyes that could connect a quiet “hey” to a promise you made two weeks ago.</p>
+<p>Sometimes the best time to tell you is after you land the jump.</p>
+<a class="inline" href="#tests">How I built and tested the moderator →</a>
+</article></div>
+<footer><span>I tested moderation on my channel. The private assistant is still an unfinished concept.</span><button class="inline" data-story="luna">Back to the stream</button></footer>
+</section>
+<section id="tests" hidden>
+<div class="testtop">
+<div class="eyebrow">How I built it &nbsp; / &nbsp; Michael Fazio &nbsp; · &nbsp; August 2026</div>
+<h1>79 messages. Zero flags.<br><em>I knew that was wrong.</em></h1>
+<p>I’d planted violations in my own Twitch chat. If I hadn’t known what was in there, I might have mistaken a quiet dashboard for a clean stream.</p>
+</div>
+<div class="testgrid">
+<div class="record"><h2>What I changed</h2>
+<ol><li><h3>I gave the AI a test I could check.</h3><p>I set the rules and directed development with Claude and ChatGPT. Of 100 planned messages, 79 reached the model. It marked all 79 safe.</p></li>
+<li><h3>I changed the order of the questions.</h3><p>We asked the model to identify the category and topic before giving a verdict. On the next 57 messages, it flagged some and marked others safe.</p></li>
+<li><h3>I put moderators in charge of the cutoff.</h3><p>Changing the sensitivity setting changed how the AI scored a message. We moved that decision after scoring so moderators could set their own cutoff.</p></li></ol>
+</div>
+<div class="lab"><div class="eyebrow">Try the cutoff &nbsp; / &nbsp; Illustrative score</div><h2>“Maybe try looking up?”</h2>
+<p>One streamer loves hints. Another wants to play blind. Move the slider and watch what changes.</p>
+<label for="cutoff">Hold hints scoring at least <output id="number" for="cutoff"></output></label><input id="cutoff" type="range" min="0" max="100" value="60" step="1">
+<div class="ends"><span>Stricter</span><span>More relaxed</span></div>
+<div id="verdict" aria-live="polite"></div>
+</div></div>
+<details><summary>Did the scores stay the same?</summary><p>In the final 24-message rehearsal, all nine paired comparisons gave the model the same input and returned the same score across settings. That showed consistency on those pairs. Accuracy was still an open question.</p></details>
+<details><summary>What did I build, and what is simulated here?</summary><p>I ran three controlled moderation rehearsals. The prototype logged decisions without taking action on viewers. The returning viewer, reminders and audio alerts are examples of the assistant I never finished. The walkthrough uses fictional viewers and local rules. It can miss hints. It holds “Check the waterfall” but lets “Check the spray” through.</p>
+<a class="inline" href="https://github.com/mikefazio84-cloud/locked-and-dialed-demo/blob/bf36921e37b908c4e96cebd655c322ce1ed657ca/engine.js" target="_blank" rel="noopener noreferrer">Read the simulator’s decision rules</a></details>
+<footer><span>Michael Fazio &nbsp; / &nbsp; Locked &amp; Dialed</span><a class="inline" href="#desk">Back to the stream</a></footer>
+</section></main>
 </body></html>

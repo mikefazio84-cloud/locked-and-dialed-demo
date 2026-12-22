@@ -2,30 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <title>Locked &amp; Dialed · Social preview</title>
+<link rel="stylesheet" href="hud.css">
 <style>
-@font-face{font-family:Inter;font-weight:100 900;src:url(assets/inter.woff2) format('woff2')}
-*{box-sizing:border-box}
-body{margin:0;background:#0c1019;color:#fbfbff;font:550 26px Inter,sans-serif}
-main{position:relative;isolation:isolate;width:1200px;height:630px;padding:51px 64px;overflow:hidden}
-main::before,main::after{position:absolute;content:'';inset:0;z-index:-1}
-main::before{background:url(assets/emberA.png) 487px -7px / 2290px auto no-repeat}
-main::after{background:linear-gradient(90deg,#101420 0%,#101420 41%,#101420ed 46%,#10142000 70%),linear-gradient(0deg,#070b15bd,transparent 31%)}
-header{display:flex;align-items:center;gap:13px;letter-spacing:-.05em;font-size:30px;font-weight:720}
-header b{color:#b59eff}
-h1{font-size:78px;font-weight:765;line-height:1.04;letter-spacing:-.055em;margin:82px 0 30px}
-em{font-style:normal;color:#ffce77}
-p{margin:0;letter-spacing:-.025em;font-size:26px;line-height:1.36;color:#f1f0f9}
-footer{position:absolute;bottom:50px;display:flex;gap:20px;align-items:center;font-size:22px;letter-spacing:-.02em}
-footer span{color:#cbc1ff;padding-left:20px;border-left:2px solid #595872}
-</style>
-</head>
-<body>
-<main>
-<header><img src="assets/mark.svg" alt="" width="45" height="47"><div>Locked <b>&amp;</b> Dialed</div></header>
-<h1>79 messages.<br><em>All marked “safe.”</em></h1>
-<p>How my Twitch test exposed an AI<br>moderation failure. Try the simulation.</p>
-<footer>Michael Fazio <span>Product design &amp; AI evaluation</span></footer>
+main{width:1200px;height:630px;position:relative;overflow:hidden;background:#090e14;padding:62px}
+canvas{position:absolute;right:-170px;top:0;width:1120px;height:630px}
+main::after{position:absolute;inset:0;content:"";background:linear-gradient(90deg,#090e14 19%,#090e14eb 37%,transparent 74%)}
+article{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.word{font-size:43px}.eyebrow{font-size:17px;margin:74px 0 16px}
+h1{font-size:79px;line-height:1.03}p{margin-top:auto;color:#dce6ef;font-size:23px}
+</style></head>
+<body><main><canvas width="1440" height="810"></canvas>
+<article><div class="word">Locked <i>&amp;</i> Dialed</div>
+<div class="eyebrow">AI assistant for pro streamers</div>
+<h1>Eight hours live.<br>One spot left.</h1>
+<p>Michael Fazio &nbsp; · &nbsp; Interactive concept</p></article>
 </main>
-</body>
-</html>
+<script src="direction.js"></script><script src="cinema.js"></script>
+<script>Cinema.load(()=>{Cinema.render(document.querySelector('canvas'),document.createElement('canvas'),19,false);document.body.dataset.ready='yes'})</script>
+</body></html>
